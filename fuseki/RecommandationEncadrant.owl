@@ -1,0 +1,1930 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:foaf="http://xmlns.com/foaf/0.1/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+   xmlns:u="http://www.semanticweb.org/projet/recommandation-encadrant#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Nour">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Securite"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <rdfs:label xml:lang="fr">Nour Ayari</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nour</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayari</foaf:familyName>
+    <u:matricule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MR2026-040</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.0</u:moyenneGenerale>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5f2efcc2f9db49748e78d912ba8c5c48">
+    <rdf:first rdf:nodeID="N6d96805f435a4c98999782aab46f73ae"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EnseignantChercheur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:equivalentClass rdf:nodeID="Nc3178e857eff43eda21df85c578121a4"/>
+    <rdfs:label xml:lang="fr">Enseignant-chercheur</rdfs:label>
+    <rdfs:comment xml:lang="fr">Membre d'une équipe de recherche.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4b64bd6d97be43d8a3f1c720479272b4">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_NLP"/>
+    <rdf:rest rdf:nodeID="N0f923a9163184ea3a99eefb43feb0967"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">porte sur</rdfs:label>
+    <rdfs:comment xml:lang="fr">Chaîne OWL 2 : porteSur ∘ estSousDomaineDe ⊑ porteSur. Un sujet sur un sous-domaine porte aussi sur le domaine parent (la règle SWRL R3b est gardée pour la règle R3).</rdfs:comment>
+    <owl:propertyChainAxiom rdf:nodeID="N48f1a379d195405b9bf530db297331eb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N377a54969a8841668c7fe9daa404189d">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetLibre"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9a139a75d874480aa62bbc320a8d7228">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_OntologieMedicale"/>
+    <rdf:rest rdf:nodeID="N4b31b36801294ac7b503bc2a1fdcd9a2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4dff8a5039434f768b121bb2e9534cec">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_IDSApprentissage"/>
+    <rdf:rest rdf:nodeID="N12cb6466ab8b47088ce603623981e5d5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Youssef">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_PyTorch"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <rdfs:label xml:lang="fr">Youssef Khelifi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Youssef</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Khelifi</foaf:familyName>
+    <u:matricule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MR2026-031</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.25</u:moyenneGenerale>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc45b1e0f7f594108a45cee431bbcc77e">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <rdf:rest rdf:nodeID="Na63da59b3e7f4aa09d76ef5453db4ab6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EtudiantAvecRecommandation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <owl:equivalentClass rdf:nodeID="Ncf5ef60fc46e4a76b2034b7707e5b64a"/>
+    <rdfs:label xml:lang="fr">Étudiant avec recommandation</rdfs:label>
+    <rdfs:comment xml:lang="fr">A au moins un encadrant recommandé.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2bd04476c75c425592690c9785fcae36">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdf:rest rdf:nodeID="N5935268f774b419896ef90e0666af7fa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N491b934c51f544c1a983b1226d12992b">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantPotentiel"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#sujetRecommande">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:label xml:lang="fr">a pour sujet recommandé</rdfs:label>
+    <rdfs:comment xml:lang="fr">Règle R3 : sujet libre dans un domaine d'intérêt.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd0f997e3ba5648a8bd4f9b24fdf0045e">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://xmlns.com/foaf/0.1/topic_interest"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2f7926a0970c415f8f5d6f38c9be21e8">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aPourDomaine"/>
+    <swrl:argument1 rdf:resource="urn:swrl#pub"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Assistant_Jlassi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Assistant"/>
+    <rdf:type rdf:nodeID="N3aeba176286a43ddbe5b3ec58a21ceca"/>
+    <rdfs:label xml:lang="fr">Mme Ines Jlassi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ines</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jlassi</foaf:familyName>
+    <u:aPlacesDisponibles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</u:aPlacesDisponibles>
+    <u:nombreMaxEncadrements rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</u:nombreMaxEncadrements>
+    <u:nombreEncadrementsEnCours rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</u:nombreEncadrementsEnCours>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N075414a706194fb2b8bc79763021c26f">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    <rdfs:label xml:lang="fr">Personne (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7360cff2d4f94ada8e5b9ff7a2d636ed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#anneePublication"/>
+    <owl:someValuesFrom rdf:nodeID="Ndcc79d35bb0d4a11badbf20064512ef3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#MC_Trabelsi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreDeConferences"/>
+    <u:estMembreDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_WebSemantique"/>
+    <foaf:knows rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Prof_BenSalah"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_OntologieMedicale"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_GrapheRAG"/>
+    <u:propose rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_OntologieCovid"/>
+    <u:propose rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_ChatbotRAG"/>
+    <u:encadre rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Mehdi"/>
+    <rdfs:label xml:lang="fr">Dr. Leila Trabelsi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Leila</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trabelsi</foaf:familyName>
+    <u:aPlacesDisponibles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</u:aPlacesDisponibles>
+    <u:nombreMaxEncadrements rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</u:nombreMaxEncadrements>
+    <u:nombreEncadrementsEnCours rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</u:nombreEncadrementsEnCours>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Mehdi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_GraphesConnaissances"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_SPARQL"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <u:travailleSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_ChatbotRAG"/>
+    <rdfs:label xml:lang="fr">Mehdi Bouaziz</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mehdi</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bouaziz</foaf:familyName>
+    <u:matricule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MR2026-002</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.75</u:moyenneGenerale>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_IA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <u:faitPartieDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LISA"/>
+    <rdfs:label xml:lang="fr">Équipe Intelligence artificielle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6bf73aa524254f179b7667c81a445e22">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#faitPartieDe"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba78f43c9a6d4a8792bfc85fb15ce4ca">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Sarra"/>
+    <rdf:rest rdf:nodeID="N13045373da8e4d10a3ec6df1823f76fe"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N02026f535903449c9c663d9a42a21bb3">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N0833cd442d7c4c8fabeaaab831cfbe28"/>
+    <swrl:head rdf:nodeID="N3d8f99fdf7d743a4acaaa2f05413b6b2"/>
+    <rdfs:label xml:lang="fr">R3 - Sujet recommandé</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N460e51bea34c4e9e92aaac153f84e0b3">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte"/>
+    <rdf:rest rdf:nodeID="Nf40eaa2ae4dd49b2beff56fb84a5be54"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N03fb68cf2c634419a131535450fcd7b5">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N6d99dbce77bf4cf9a376982d4c1b9357"/>
+    <swrl:head rdf:nodeID="N468458536de749fe90baa88b24e5c6cf"/>
+    <rdfs:label xml:lang="fr">R6 - Encadrant recommandé (disponible)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5935268f774b419896ef90e0666af7fa">
+    <rdf:first rdf:nodeID="Ned91e5a0f93f42b187c856a0f3de2701"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac46fc511fb84ba5aab58a1d50206919">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdf:rest rdf:nodeID="N0dbbae0a91a34dd0b236aef5db495ed4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="fr">Ontologie de recommandation d'encadrant de mémoire</rdfs:label>
+    <rdfs:comment xml:lang="fr">Ontologie OWL 2 DL qui relie les intérêts de recherche des étudiants, l'expertise des enseignants (déduite de leurs publications récentes), les sujets de mémoire proposés et les compétences techniques, afin de recommander des encadrants et des sujets. Réutilise FOAF. Projet du module Ingénierie sémantique des connaissances.</rdfs:comment>
+    <owl:imports rdf:resource="http://xmlns.com/foaf/0.1/"/>
+    <owl:versionInfo>2.0 - import FOAF et constructeurs OWL étendus</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Incoherence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Incohérence</rdfs:label>
+    <rdfs:comment xml:lang="fr">Remplie par les règles de contrôle Jena : individu qui viole un axiome.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EnseignantHabilite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:equivalentClass rdf:nodeID="N67a693954ab74953913150a46f131187"/>
+    <rdfs:label xml:lang="fr">Enseignant habilité</rdfs:label>
+    <rdfs:comment xml:lang="fr">Professeur ou maître de conférences.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf0d223f5c14c451586d108d62ae45dcb">
+    <rdf:first rdf:nodeID="N2687c31d6592464fbba2d54f1b9d7f34"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd094618250b549928fc8523a3e74bbb4">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#sujetRecommande"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#s"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na5f202f3abe34b91a7c001bda56a6805">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_OpenCV"/>
+    <rdf:rest rdf:nodeID="Nf91e476ee5c54567aba2c9b913188ba8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndb195ae47685435e9f9a3d6f3b83859c">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EnseignantChercheur"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne70496cb6fbb40c4bf423cb101f24df6">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdf:rest rdf:nodeID="Nfe6a4e106c1e43b9a829ec71edbcb771"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#encadre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estEncadrePar"/>
+    <rdfs:label xml:lang="fr">encadre</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estProposePar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#propose"/>
+    <rdfs:label xml:lang="fr">est proposé par</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63ed70828b374b948fd01209af3d6303">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdf:rest rdf:nodeID="N4e46dcfd52fc4048a39e5645b5ff4b64"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N37383bf5a66540b0946c72cc91525b69">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N98bd707f46e24928b6430ad648a896e4"/>
+    <swrl:head rdf:nodeID="N8dfce643d8f2491eb0759e328f3bf863"/>
+    <rdfs:label xml:lang="fr">R1 - Expertise déduite des publications récentes</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N944dee06ccb24faaa5770ac2c73751e3">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#g"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estRattacheAuLaboratoire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire"/>
+    <rdfs:label xml:lang="fr">est rattaché au laboratoire</rdfs:label>
+    <rdfs:comment xml:lang="fr">Règle R7.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#travailleSur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estAttribueA"/>
+    <rdfs:label xml:lang="fr">travaille sur le sujet</rdfs:label>
+    <rdfs:comment xml:lang="fr">Fonctionnelle : un seul sujet par étudiant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8968aa3351ce45058aaaffb6f3a549cf">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6bd1cfe833004777aa389a888cc23dea">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estSousDomaineDe"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#maitriseCompetence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">maîtrise la compétence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EncadrantDisponible">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:equivalentClass rdf:nodeID="N6219de0090214e4d8f017b745510b867"/>
+    <rdfs:label xml:lang="fr">Encadrant disponible</rdfs:label>
+    <rdfs:comment xml:lang="fr">Enseignant qui a encore des places.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_GrapheRAG">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_GraphesConnaissances"/>
+    <rdfs:label xml:lang="fr">Graphes de connaissances et génération augmentée par recherche</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graphes de connaissances et génération augmentée par recherche</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N45c9bf84e5cc4d5dbf8c919bfb6163ae">
+    <rdf:first rdf:nodeID="N458cb7cf7a9d45d896d500c6a919baa5"/>
+    <rdf:rest rdf:nodeID="Neb71c44ac0d745d785eab4ae8b020019"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac1b984bfa6844caa9225def7debfe5e">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdf:rest rdf:nodeID="N045a9d38272343bf994f90f103a4370c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Prof_BenSalah">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Professeur"/>
+    <u:estMembreDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_IA"/>
+    <foaf:knows rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MC_Trabelsi"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_SegmentationIRM"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DialecteTunisien"/>
+    <u:propose rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_DiagnosticIRM"/>
+    <u:collaboreAvec rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MC_Trabelsi"/>
+    <u:collaboreAvec rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MA_Gharbi"/>
+    <rdfs:label xml:lang="fr">Pr. Karim Ben Salah</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Karim</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ben Salah</foaf:familyName>
+    <u:aPlacesDisponibles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</u:aPlacesDisponibles>
+    <u:nombreMaxEncadrements rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</u:nombreMaxEncadrements>
+    <u:nombreEncadrementsEnCours rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</u:nombreEncadrementsEnCours>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncfa6154c40134e13aadab140e764cebd">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdf:rest rdf:nodeID="Nf962e7b24a37428298f39a915485b382"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#collaboreAvec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/knows"/>
+    <rdfs:label xml:lang="fr">collabore avec</rdfs:label>
+    <rdfs:comment xml:lang="fr">Symétrique et irréflexive ; sous-propriété de foaf:knows.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N33c67ca3f0214a7f9d3ec1b3570b940c">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantPotentiel"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0f923a9163184ea3a99eefb43feb0967">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <rdf:rest rdf:nodeID="Ndb91e875925e4517add01cad24f3f759"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/made">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://xmlns.com/foaf/0.1/maker"/>
+    <rdfs:label xml:lang="fr">a réalisé (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N25246a7b85034c1492d7ef1afd5ed353">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MA_Gharbi"/>
+    <rdf:rest rdf:nodeID="N92ad81c1fa2d46cdb5734d0692ba3e86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb7f53c7b79ea4bd59a697ba0d157475c">
+    <rdf:first rdf:nodeID="Nc0b274cd5f5c4a2680e6636ee16442a3"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ed0abea587546119efa5bd34c25e676">
+    <rdf:first rdf:nodeID="N075414a706194fb2b8bc79763021c26f"/>
+    <rdf:rest rdf:nodeID="N22011769af804270ae62a86017ba28b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/member">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe"/>
+    <rdfs:label xml:lang="fr">a pour membre (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4a9b02561aa5457f8a59decbe378ce5f">
+    <rdf:first rdf:nodeID="N7360cff2d4f94ada8e5b9ff7a2d636ed"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda33645d6012444f838cd542582300ba">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#SujetLibre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <owl:equivalentClass rdf:nodeID="Ncfda9bb820e340808d524f50175269c6"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetAttribue"/>
+    <rdfs:label xml:lang="fr">Sujet libre</rdfs:label>
+    <rdfs:comment xml:lang="fr">Sujet marqué non attribué.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Sarra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_OpenCV"/>
+    <rdfs:label xml:lang="fr">Sarra Mansouri</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarra</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mansouri</foaf:familyName>
+    <u:matricule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MR2026-027</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</u:moyenneGenerale>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb55941d790c44c0f9c5c20dc9e7ade3b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_ApprentissageAutomatique"/>
+    <rdf:rest rdf:nodeID="N5188c61c857846cbaa4859148c968b66"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc3178e857eff43eda21df85c578121a4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N63ed70828b374b948fd01209af3d6303"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae5d438d8f054819a554643ecb6023dc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#propose"/>
+    <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc49793ac8d464dc68b017225fad65707">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#faitPartieDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire"/>
+    <rdfs:label xml:lang="fr">fait partie du laboratoire</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DetectionDrones">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <rdfs:label xml:lang="fr">Détection d'objets en temps réel sur images de drones</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Détection d'objets en temps réel sur images de drones</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1d9c61125447429a9168bf153ad81bc0">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estProposePar"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_IDSApprentissage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <u:porteSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Securite"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Reseaux"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <u:aPourNiveau rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Debutant"/>
+    <rdfs:label xml:lang="fr">Détection d'intrusions par apprentissage automatique</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Détection d'intrusions par apprentissage automatique</u:titre>
+    <u:estAttribue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</u:estAttribue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N02535782f61b4a8eaf9557ab8f8f4167">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estSousDomaineDe"/>
+    <swrl:argument1 rdf:resource="urn:swrl#d"/>
+    <swrl:argument2 rdf:resource="urn:swrl#g"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1d34d6e564a4e13a6e58161376c0031">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://xmlns.com/foaf/0.1/topic_interest"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6310ddcc1a774db4bbcd613eec60db99">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#anneePublication">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="fr">année de publication</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:subClassOf rdf:nodeID="N863211b52cd146699e3cf46c1cfa0f7a"/>
+    <rdfs:subClassOf rdf:nodeID="N5769897755b94cd4bbb42b3cb7c48d1b"/>
+    <rdfs:subClassOf rdf:nodeID="N27ef1ecb80284fb7b36a405eaf86d7d8"/>
+    <rdfs:label xml:lang="fr">Étudiant</rdfs:label>
+    <rdfs:comment xml:lang="fr">Étudiant en master de recherche qui cherche un encadrant.</rdfs:comment>
+    <owl:hasKey rdf:nodeID="Nfd53f95774e64bc283d58ffa1ed0d4ee"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3516b80aba51420297ee65b3dbfd4e26">
+    <rdf:first rdf:nodeID="N8968aa3351ce45058aaaffb6f3a549cf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6219de0090214e4d8f017b745510b867">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2804ce66442c49e68683d0139443ac5a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#propose">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estProposePar"/>
+    <rdfs:label xml:lang="fr">propose le sujet</rdfs:label>
+    <rdfs:comment xml:lang="fr">Inverse fonctionnelle : un sujet a un seul proposant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Encadrant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:equivalentClass rdf:nodeID="N376b3eb5083a49d1a7c70dd837817151"/>
+    <rdfs:label xml:lang="fr">Encadrant</rdfs:label>
+    <rdfs:comment xml:lang="fr">Encadre au moins un étudiant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned252d93e9084daf89c64d6c3f3ccfa6">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_IA"/>
+    <rdf:rest rdf:nodeID="N9363efb5104d4c2cb837905494ee2512"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Protege">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">Protégé / OWL</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N221c5e84d71f48d1b5d7bac39c73f11a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DetectionDrones"/>
+    <rdf:rest rdf:nodeID="N268792b0cbfe4979a5b3e31852e79465"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#aPourNiveau">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte"/>
+    <rdfs:label xml:lang="fr">a pour niveau</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Domaine de recherche</rdfs:label>
+    <rdfs:comment xml:lang="fr">Les domaines forment une hiérarchie (estSousDomaineDe).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nab6c0108c52c4bd3af557f9970830860">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_SegmentationIRM"/>
+    <rdf:rest rdf:nodeID="Ndff1ba8296cf4f59b084ab737ac804d0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c8868c6a8b648d298de6ffed64789c5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estAttribue"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5de6c3d3271b4a48855575597ad98dbf">
+    <rdf:first rdf:nodeID="N1d9c61125447429a9168bf153ad81bc0"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_SuiviDrones">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <u:porteSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_OpenCV"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <u:aPourNiveau rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Intermediaire"/>
+    <rdfs:label xml:lang="fr">Suivi de véhicules par drone en temps réel</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suivi de véhicules par drone en temps réel</u:titre>
+    <u:estAttribue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</u:estAttribue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N863211b52cd146699e3cf46c1cfa0f7a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#travailleSur"/>
+    <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_SegmentationIRM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_DeepLearning"/>
+    <rdfs:label xml:lang="fr">Réseaux convolutifs pour la segmentation d'IRM cérébrales</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Réseaux convolutifs pour la segmentation d'IRM cérébrales</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf91e476ee5c54567aba2c9b913188ba8">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Reseaux"/>
+    <rdf:rest rdf:nodeID="N7ead09d3a34748dbbfdd1132d976572a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N98bd707f46e24928b6430ad648a896e4">
+    <rdf:first rdf:nodeID="Nc49793ac8d464dc68b017225fad65707"/>
+    <rdf:rest rdf:nodeID="N88e6d374f4d244dbb5e57e09299ff724"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62979abf6e8b4feba3056c73cf36d62f">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdf:rest rdf:nodeID="N7add1a559fdf4e85a92641a02c649780"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estInscritDans">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Formation"/>
+    <rdfs:label xml:lang="fr">est inscrit dans</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd6c63ea65e7648dc8a1312345c90a839">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Omar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:label xml:lang="fr">Omar Dridi</rdfs:label>
+    <foaf:givenName>Omar</foaf:givenName>
+    <foaf:familyName>Dridi</foaf:familyName>
+    <u:matricule>MR2025-037</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.75</u:moyenneGenerale>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <rdfs:comment xml:lang="fr">Étudiante ou étudiant déjà encadré par Dr. Gharbi (mémoire en cours) : ce sont ses 3 encadrements en cours.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#PublicationRecente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <owl:equivalentClass rdf:nodeID="Nfbc48949c7f84a20a8230cc3fe57a6eb"/>
+    <rdfs:label xml:lang="fr">Publication récente</rdfs:label>
+    <rdfs:comment xml:lang="fr">Publiée en 2022 ou après.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_ChatbotRAG">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <u:porteSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_GraphesConnaissances"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_SPARQL"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <u:aPourNiveau rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance"/>
+    <rdfs:label xml:lang="fr">Chatbot universitaire fondé sur un graphe de connaissances</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chatbot universitaire fondé sur un graphe de connaissances</u:titre>
+    <u:estAttribue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</u:estAttribue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d738b1d051b48fea93eb88caacbe580">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="Nf0ab6d5b2f1a4cbf9cf5420f262038dd"/>
+    <swrl:head rdf:nodeID="Ne21a0f6de5b145c8b449a7f92399bc44"/>
+    <rdfs:label xml:lang="fr">R4 - Sujet prioritaire (compétence maîtrisée)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LISA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire"/>
+    <rdfs:label xml:lang="fr">Laboratoire d'Intelligence et Systèmes Avancés</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N70d4001a4063449782ebc30347ac85da">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aPourNiveau"/>
+    <owl:hasValue rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nebd9b03d69cb43ea89e677e1a2461a0b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_Securite"/>
+    <rdf:rest rdf:nodeID="Na893ad6a983843658755182da0ebf063"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7e86974b260a4a89a551a0a2325c7cb9">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <rdf:rest rdf:nodeID="N4a9b02561aa5457f8a59decbe378ce5f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb584d61d3956445193d7669b59054051">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N48803e29b100469eb2e3f1472df032ad">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#requiertCompetence"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+    <swrl:argument2 rdf:resource="urn:swrl#c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfbc912521f394f5e97b355ee738acac6">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://xmlns.com/foaf/0.1/made"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#pub"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <owl:equivalentClass rdf:nodeID="N285b3553b01944909520ec7ccc6d616a"/>
+    <rdfs:label xml:lang="fr">Niveau de difficulté</rdfs:label>
+    <rdfs:comment xml:lang="fr">Classe énumérée : exactement trois niveaux.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_OntologieCovid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <u:porteSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Ontologies"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_SPARQL"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Protege"/>
+    <u:aPourNiveau rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Intermediaire"/>
+    <rdfs:label xml:lang="fr">Ontologie des symptômes et traitements de la COVID-19</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ontologie des symptômes et traitements de la COVID-19</u:titre>
+    <u:estAttribue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</u:estAttribue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nff0f2dbcabb04e55bdac2c0ebaec94ae">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+    <rdf:rest rdf:nodeID="Nd8e774f2e5544386bc0256737ab6548c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#titre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="fr">titre</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EtudiantEncadre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <owl:equivalentClass rdf:nodeID="N12b34e5364574f0780825a6697ef5e5b"/>
+    <rdfs:label xml:lang="fr">Étudiant encadré</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Rania">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:label xml:lang="fr">Rania Bouzid</rdfs:label>
+    <foaf:givenName>Rania</foaf:givenName>
+    <foaf:familyName>Bouzid</foaf:familyName>
+    <u:matricule>MR2025-042</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.25</u:moyenneGenerale>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <rdfs:comment xml:lang="fr">Étudiante ou étudiant déjà encadré par Dr. Gharbi (mémoire en cours) : ce sont ses 3 encadrements en cours.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N19bc8709d95b44dba2fc438eea5eaed5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantRecommande"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#SujetAttribue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <owl:equivalentClass rdf:nodeID="Nf9ab6a23344f445e963f32ba21b5f2a1"/>
+    <rdfs:label xml:lang="fr">Sujet attribué</rdfs:label>
+    <rdfs:comment xml:lang="fr">Un étudiant travaille dessus. Disjoint de SujetLibre.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_DiagnosticIRM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <u:porteSur rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_DeepLearning"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_PyTorch"/>
+    <u:requiertCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <u:aPourNiveau rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance"/>
+    <rdfs:label xml:lang="fr">Deep learning pour l'aide au diagnostic sur IRM</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deep learning pour l'aide au diagnostic sur IRM</u:titre>
+    <u:estAttribue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</u:estAttribue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3aeba176286a43ddbe5b3ec58a21ceca">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe"/>
+    <owl:onClass rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1635e85515246bb83e225c033ef9365">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EncadrantDisponible"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd7bf12ff0d0740fe8d4ebf098ab37593">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#sujetRecommande"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#s"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EnseignantNonChercheur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:equivalentClass rdf:nodeID="Nb493a3d7588d4a3ba15882305ec18775"/>
+    <rdfs:label xml:lang="fr">Enseignant non chercheur</rdfs:label>
+    <rdfs:comment xml:lang="fr">Complément (not) : enseignant qui n'est pas enseignant-chercheur.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_DeepLearning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_ApprentissageAutomatique"/>
+    <rdfs:label xml:lang="fr">Apprentissage profond</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Amira">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_NLP"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Ontologies"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Protege"/>
+    <u:maitriseCompetence rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <rdfs:label xml:lang="fr">Amira Saidi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amira</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Saidi</foaf:familyName>
+    <u:matricule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MR2026-014</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.5</u:moyenneGenerale>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc96a4731f6c74f98a727dd14266fbc3f">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Mehdi"/>
+    <rdf:rest rdf:nodeID="N03b15d50c33e4481b0c02b7b3e9ebe19"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N34027c70a1be4f5b96a4c066a90d9914">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N32d198a036494e03a694d9f73a96218c"/>
+    <swrl:head rdf:nodeID="Nb8805d67e49848529b2038e5cf631044"/>
+    <rdfs:label xml:lang="fr">R2 - Encadrant potentiel par l'expertise</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5eeedf086e97455d803308a758dd4a63">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_OntologieCovid"/>
+    <rdf:rest rdf:nodeID="N3ea23c92abfa483d95ef1f37bce8e6ec"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N05ccc22993ad47df9c0750be8967cb12">
+    <rdf:first rdf:nodeID="N42531f851fb3449db860511db6a35a28"/>
+    <rdf:rest rdf:nodeID="N7d283036d25741b082f9db81379652fc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N09b4b95427bb4742a806b4b8757addf7">
+    <rdf:first rdf:nodeID="Na1635e85515246bb83e225c033ef9365"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12cb6466ab8b47088ce603623981e5d5">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Amira"/>
+    <rdf:rest rdf:nodeID="Nba78f43c9a6d4a8792bfc85fb15ce4ca"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LSI">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire"/>
+    <rdfs:label xml:lang="fr">Laboratoire de Sécurité Informatique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Debutant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte"/>
+    <rdfs:label xml:lang="fr">Débutant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#moyenneGenerale">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:nodeID="N145c1836003d44fc8869f2e80da0fde4"/>
+    <rdfs:label xml:lang="fr">moyenne générale (/20)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf306164eb69740a7b1b874e3b9d875cf">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_SPARQL"/>
+    <rdf:rest rdf:nodeID="Na5f202f3abe34b91a7c001bda56a6805"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf0ea51616a7b4953959519c7385fa8a2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EnseignantChercheur"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ae04dcca8324b2b8e6f9dfb2fb7a443">
+    <rdf:first rdf:nodeID="N9816c379d8ca453f93b1bca228114c81"/>
+    <rdf:rest rdf:nodeID="N45c9bf84e5cc4d5dbf8c919bfb6163ae"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N145c1836003d44fc8869f2e80da0fde4">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="N301cdd8624964f96bf3446a40e6e6693"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">Python</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N22011769af804270ae62a86017ba28b6">
+    <rdf:first rdf:nodeID="N02535782f61b4a8eaf9557ab8f8f4167"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N984f71a9b4fc46438c0db691183ba865">
+    <rdf:first rdf:nodeID="Nd0f997e3ba5648a8bd4f9b24fdf0045e"/>
+    <rdf:rest rdf:nodeID="N823fcdcc449146af92fbb54e2175a936"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Prof_Hamdi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Professeur"/>
+    <u:estMembreDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_Securite"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_IDS2019"/>
+    <u:propose rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_IDSApprentissage"/>
+    <rdfs:label xml:lang="fr">Pr. Nabil Hamdi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nabil</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hamdi</foaf:familyName>
+    <u:aPlacesDisponibles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</u:aPlacesDisponibles>
+    <u:nombreMaxEncadrements rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</u:nombreMaxEncadrements>
+    <u:nombreEncadrementsEnCours rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</u:nombreEncadrementsEnCours>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">Intelligence artificielle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <owl:inverseOf rdf:resource="http://xmlns.com/foaf/0.1/member"/>
+    <rdfs:label xml:lang="fr">est membre de l'équipe</rdfs:label>
+    <rdfs:comment xml:lang="fr">Inverse de foaf:member.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N285b3553b01944909520ec7ccc6d616a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="N4fa8d41b90374a33bdb0558ba0b19d07"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Publication">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:label xml:lang="fr">Publication scientifique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne21a0f6de5b145c8b449a7f92399bc44">
+    <rdf:first rdf:nodeID="N1f3b27f48fb94490990c1b1050727cc6"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3e32c56d7f864d55a8437af19273641f">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_GraphesConnaissances"/>
+    <rdf:rest rdf:nodeID="N267fd366cb424673aadf253704fcd72b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3c06034e06f14ba18068a72d1d629323">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Professeur"/>
+    <rdf:rest rdf:nodeID="N180d3996a98a43dea3f153599aca86ed"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#MA_Gharbi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreAssistant"/>
+    <u:estMembreDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_IA"/>
+    <foaf:made rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DetectionDrones"/>
+    <u:propose rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_SuiviDrones"/>
+    <rdfs:label xml:lang="fr">Dr. Sami Gharbi</rdfs:label>
+    <foaf:givenName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sami</foaf:givenName>
+    <foaf:familyName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gharbi</foaf:familyName>
+    <u:aPlacesDisponibles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</u:aPlacesDisponibles>
+    <u:nombreMaxEncadrements rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</u:nombreMaxEncadrements>
+    <u:nombreEncadrementsEnCours rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</u:nombreEncadrementsEnCours>
+    <u:encadre rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Ines"/>
+    <u:encadre rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Omar"/>
+    <u:encadre rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Rania"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+    <rdfs:label xml:lang="fr">Équipe de recherche</rdfs:label>
+    <rdfs:comment xml:lang="fr">Une équipe fait partie d'un laboratoire.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N13045373da8e4d10a3ec6df1823f76fe">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Youssef"/>
+    <rdf:rest rdf:nodeID="Ne7b36430805f4a8b8fb81681fcf4bc5c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Competence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Compétence technique</rdfs:label>
+    <rdfs:comment xml:lang="fr">Outil ou savoir-faire (Python, Protégé...).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndb91e875925e4517add01cad24f3f759">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_WebSemantique"/>
+    <rdf:rest rdf:nodeID="Nf26645464e754bf4bdb105f1f4381de0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne7b36430805f4a8b8fb81681fcf4bc5c">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Nour"/>
+    <rdf:rest rdf:nodeID="Nc96a4731f6c74f98a727dd14266fbc3f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c605d1040294e4ebf1ec3a04454a37a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Assistant"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd496708680a147509cc32d2e9b44023e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N0022cafdf6f84113bf99d6ea7fc1fd66"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3d8f99fdf7d743a4acaaa2f05413b6b2">
+    <rdf:first rdf:nodeID="Nd7bf12ff0d0740fe8d4ebf098ab37593"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ed803f38fba4e5dbbcf73a2d86f8b0d">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <rdf:rest rdf:nodeID="N534af29e01d7428fb5e84f84a717f73e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N00ee280c8a304be7b8bec3685c2616e8">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#faitPartieDe"/>
+    <swrl:argument1 rdf:resource="urn:swrl#q"/>
+    <swrl:argument2 rdf:resource="urn:swrl#l"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estAttribueA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#travailleSur"/>
+    <rdfs:label xml:lang="fr">est attribué à</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf0ab6d5b2f1a4cbf9cf5420f262038dd">
+    <rdf:first rdf:nodeID="N069af9e04bc3407d941ad21161b30853"/>
+    <rdf:rest rdf:nodeID="N68e79f346be84c318a0a1cb30777e235"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_SPARQL">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">SPARQL</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf26645464e754bf4bdb105f1f4381de0">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Ontologies"/>
+    <rdf:rest rdf:nodeID="N3e32c56d7f864d55a8437af19273641f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Ines">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:label xml:lang="fr">Ines Karray</rdfs:label>
+    <foaf:givenName>Ines</foaf:givenName>
+    <foaf:familyName>Karray</foaf:familyName>
+    <u:matricule>MR2025-031</u:matricule>
+    <u:moyenneGenerale rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.5</u:moyenneGenerale>
+    <u:estInscritDans rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA"/>
+    <foaf:topic_interest rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur"/>
+    <rdfs:comment xml:lang="fr">Étudiante ou étudiant déjà encadré par Dr. Gharbi (mémoire en cours) : ce sont ses 3 encadrements en cours.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne0d8a363897e49f5ab1deef8ea7aed1c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadre"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N544d526654694e62aca37d27812951de">
+    <rdf:first rdf:nodeID="N74b8eaaa7ab647be87ca5aeabb334b12"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ded080b9e624f9ba806a893d7dcfa85">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N4ae04dcca8324b2b8e6f9dfb2fb7a443"/>
+    <swrl:head rdf:nodeID="Nf304991b46754fdea5a47483733d5470"/>
+    <rdfs:label xml:lang="fr">R7 - Rattachement au laboratoire de l'encadrant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#appartientAuLaboratoire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire"/>
+    <owl:propertyChainAxiom rdf:nodeID="N77ee06aa69484565b4b98d4dbf6ef472"/>
+    <rdfs:label xml:lang="fr">appartient au laboratoire</rdfs:label>
+    <rdfs:comment xml:lang="fr">Chaîne : estMembreDe ∘ faitPartieDe.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N79c4b08b09154c7ab42355ebc82cead4">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N55e4a7539fc24542bf477f0f3aad8a14"/>
+    <swrl:head rdf:nodeID="N59b3b666a8b748c1a142dbc75270f779"/>
+    <rdfs:label xml:lang="fr">R1b - L'expertise remonte vers le domaine parent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_IDS2019">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Securite"/>
+    <rdfs:label xml:lang="fr">Détection d'intrusions par signatures dans les réseaux d'entreprise</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Détection d'intrusions par signatures dans les réseaux d'entreprise</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neb71c44ac0d745d785eab4ae8b020019">
+    <rdf:first rdf:nodeID="N0d5a89a959834f8385791053f9529fae"/>
+    <rdf:rest rdf:nodeID="Nb57b47fe928a414a9732aaa4fb3c8f2e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Laboratoire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <rdfs:label xml:lang="fr">Laboratoire de recherche</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N36b8ea1cad5a457da9edd58e6bc6243f">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#maitriseCompetence"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc42677b17e9146b1ae2da82bd4c23454">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N4ed0abea587546119efa5bd34c25e676"/>
+    <swrl:head rdf:nodeID="N8b1f3d1de58740a7bd7bdc65b0222019"/>
+    <rdfs:label xml:lang="fr">R3b - Un sujet porte aussi sur le domaine parent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N88e6d374f4d244dbb5e57e09299ff724">
+    <rdf:first rdf:nodeID="Nfbc912521f394f5e97b355ee738acac6"/>
+    <rdf:rest rdf:nodeID="N05ccc22993ad47df9c0750be8967cb12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DialecteTunisien">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_NLP"/>
+    <rdfs:label xml:lang="fr">Modèles de langue pour le dialecte tunisien</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Modèles de langue pour le dialecte tunisien</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N97486a379ecb4864bb933a22cfccc069">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Rania"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#requiertCompetence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">requiert la compétence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na893ad6a983843658755182da0ebf063">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA"/>
+    <rdf:rest rdf:nodeID="Nb55941d790c44c0f9c5c20dc9e7ade3b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7d283036d25741b082f9db81379652fc">
+    <rdf:first rdf:nodeID="N2f7926a0970c415f8f5d6f38c9be21e8"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N794041b30612409d9da52ae5dd106c65">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+    <swrl:body rdf:nodeID="N2a938950b9964428bf4debf9b574960b"/>
+    <swrl:head rdf:nodeID="Nad885c73b43944abaa901b707261d967"/>
+    <rdfs:label xml:lang="fr">R5 - Encadrant potentiel par le sujet proposé</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N268792b0cbfe4979a5b3e31852e79465">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_IDS2019"/>
+    <rdf:rest rdf:nodeID="Nac8a1bd4222d4c9b803ee4b26e166a0b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N267fd366cb424673aadf253704fcd72b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Securite"/>
+    <rdf:rest rdf:nodeID="N465f67af51434c96963560892f116dcb"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#g">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2687c31d6592464fbba2d54f1b9d7f34">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estSousDomaineDe"/>
+    <swrl:argument1 rdf:resource="urn:swrl#d"/>
+    <swrl:argument2 rdf:resource="urn:swrl#g"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N03b15d50c33e4481b0c02b7b3e9ebe19">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Debutant"/>
+    <rdf:rest rdf:nodeID="N2886be3d3a2e4db3a47aaf0dce74f9fe"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#aPlacesDisponibles">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="fr">a des places disponibles</rdfs:label>
+    <rdfs:comment xml:lang="fr">Déclaré par l'enseignant. Doit être égal à (nombreEncadrementsEnCours &lt; nombreMaxEncadrements) : la règle Jena ctrl_quota et la forme SHACL le vérifient.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b1f3d1de58740a7bd7bdc65b0222019">
+    <rdf:first rdf:nodeID="Nf017720284314763ba3db7ae44ba389b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N045a9d38272343bf994f90f103a4370c">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Formation"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/familyName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="fr">nom de famille (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5769897755b94cd4bbb42b3cb7c48d1b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://xmlns.com/foaf/0.1/topic_interest"/>
+    <owl:onClass rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_ApprentissageAutomatique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA"/>
+    <rdfs:label xml:lang="fr">Apprentissage automatique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N32b9f2466e5841ea9506c17e13306d33">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn"/>
+    <rdf:rest rdf:nodeID="N62c08fb15d1c41e8b22bb5c3cb1debfd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc4cf9fbb1f3240c388c7e7796f81e497">
+    <rdf:first rdf:nodeID="N7ae15ed3ee554b4693605e1ee3622057"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <rdfs:subClassOf rdf:nodeID="N92db31e0d64549f2825f6cff82e04f7d"/>
+    <rdfs:subClassOf rdf:nodeID="N4552a53f93e4402090a9f1f1fe6bff2f"/>
+    <rdfs:subClassOf rdf:nodeID="Nde5d9d0d0b7747d392bd821e60e6cd75"/>
+    <rdfs:subClassOf rdf:nodeID="Nb807e998c7d24dd2ad5068ee74b69ce5"/>
+    <rdfs:label xml:lang="fr">Sujet de mémoire</rdfs:label>
+    <rdfs:comment xml:lang="fr">Sujet proposé par un enseignant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N069af9e04bc3407d941ad21161b30853">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#sujetRecommande"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#s"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfd53f95774e64bc283d58ffa1ed0d4ee">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#matricule"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac8a1bd4222d4c9b803ee4b26e166a0b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_DiagnosticIRM"/>
+    <rdf:rest rdf:nodeID="N5eeedf086e97455d803308a758dd4a63"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7add1a559fdf4e85a92641a02c649780">
+    <rdf:first rdf:nodeID="N2c8868c6a8b648d298de6ffed64789c5"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#sujetPrioritaire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#sujetRecommande"/>
+    <rdfs:label xml:lang="fr">a pour sujet prioritaire</rdfs:label>
+    <rdfs:comment xml:lang="fr">Règle R4 : sujet recommandé dont l'étudiant maîtrise une compétence requise.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndcc79d35bb0d4a11badbf20064512ef3">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:withRestrictions rdf:nodeID="Nc4cf9fbb1f3240c388c7e7796f81e497"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EtudiantExcellent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <owl:equivalentClass rdf:nodeID="N6783e710ed49432c860a51c109fbb800"/>
+    <rdfs:label xml:lang="fr">Étudiant excellent</rdfs:label>
+    <rdfs:comment xml:lang="fr">Moyenne générale ≥ 14.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N19c45f20f59945c8a11bb0a2f0cc56f9">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0d5a89a959834f8385791053f9529fae">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#q"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Document">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Document (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb57b47fe928a414a9732aaa4fb3c8f2e">
+    <rdf:first rdf:nodeID="N00ee280c8a304be7b8bec3685c2616e8"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Assistant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:label xml:lang="fr">Assistant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N49ddc74ccb6147eb81648395b7705298">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantPotentiel"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N55e4a7539fc24542bf477f0f3aad8a14">
+    <rdf:first rdf:nodeID="N6310ddcc1a774db4bbcd613eec60db99"/>
+    <rdf:rest rdf:nodeID="Nf0d223f5c14c451586d108d62ae45dcb"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndff1ba8296cf4f59b084ab737ac804d0">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_DialecteTunisien"/>
+    <rdf:rest rdf:nodeID="N9a139a75d874480aa62bbc320a8d7228"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9363efb5104d4c2cb837905494ee2512">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_WebSemantique"/>
+    <rdf:rest rdf:nodeID="Nebd9b03d69cb43ea89e677e1a2461a0b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#matricule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="fr">matricule</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_OntologieMedicale">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <u:aPourDomaine rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Ontologies"/>
+    <rdfs:label xml:lang="fr">Une ontologie OWL pour le suivi des patients diabétiques</rdfs:label>
+    <u:titre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Une ontologie OWL pour le suivi des patients diabétiques</u:titre>
+    <u:anneePublication rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</u:anneePublication>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_VisionOrdinateur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA"/>
+    <rdfs:label xml:lang="fr">Vision par ordinateur</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfe6a4e106c1e43b9a829ec71edbcb771">
+    <rdf:first rdf:nodeID="N19bc8709d95b44dba2fc438eea5eaed5"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N301cdd8624964f96bf3446a40e6e6693">
+    <rdf:first rdf:nodeID="Nc9ee666739884ce29b9066da93477af8"/>
+    <rdf:rest rdf:nodeID="Nb7f53c7b79ea4bd59a697ba0d157475c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfae5143b427f4e8091ecf31b67b2c949">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn"/>
+    <swrl:argument1 rdf:resource="urn:swrl#p"/>
+    <swrl:argument2 rdf:resource="urn:swrl#d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4e46dcfd52fc4048a39e5645b5ff4b64">
+    <rdf:first rdf:nodeID="Nda33645d6012444f838cd542582300ba"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#aExpertiseEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">a une expertise en</rdfs:label>
+    <rdfs:comment xml:lang="fr">Chaîne OWL 2 : aExpertiseEn ∘ estSousDomaineDe ⊑ aExpertiseEn. Un expert d'un sous-domaine est expert du domaine parent (la règle SWRL R1b est gardée pour que les règles R2 et R5 voient ces faits).</rdfs:comment>
+    <owl:propertyChainAxiom rdf:nodeID="N32b9f2466e5841ea9506c17e13306d33"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf304991b46754fdea5a47483733d5470">
+    <rdf:first rdf:nodeID="N0d6e95af67f6442490ae62d38dd05d27"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncfda9bb820e340808d524f50175269c6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N62979abf6e8b4feba3056c73cf36d62f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0833cd442d7c4c8fabeaaab831cfbe28">
+    <rdf:first rdf:nodeID="Nd6c63ea65e7648dc8a1312345c90a839"/>
+    <rdf:rest rdf:nodeID="N984f71a9b4fc46438c0db691183ba865"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb807e998c7d24dd2ad5068ee74b69ce5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#requiertCompetence"/>
+    <owl:onClass rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N465f67af51434c96963560892f116dcb">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Python"/>
+    <rdf:rest rdf:nodeID="Ndbe7d9005f1e4ce7999c6d3212b0abad"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde5d9d0d0b7747d392bd821e60e6cd75">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#requiertCompetence"/>
+    <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfc8da63028124544a75e8af648210134">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdf:rest rdf:nodeID="N544d526654694e62aca37d27812951de"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc885b9a5a14a46bea9318e72cec5690c">
+    <rdf:first rdf:nodeID="Nf0ea51616a7b4953959519c7385fa8a2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6d99dbce77bf4cf9a376982d4c1b9357">
+    <rdf:first rdf:nodeID="N49ddc74ccb6147eb81648395b7705298"/>
+    <rdf:rest rdf:nodeID="N09b4b95427bb4742a806b4b8757addf7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantPotentiel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:label xml:lang="fr">a pour encadrant potentiel</rdfs:label>
+    <rdfs:comment xml:lang="fr">Règles R2 (expertise) et R5 (sujet proposé).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd796eb5c24bb4eae8745e303026b24c0">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreDeConferences"/>
+    <rdf:rest rdf:nodeID="N9b739277a21e427fa21df808fc0096f5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0dbbae0a91a34dd0b236aef5db495ed4">
+    <rdf:first rdf:nodeID="Nbaa638b8c16a4198b78596d7057a4da6"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ead09d3a34748dbbfdd1132d976572a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Prof_BenSalah"/>
+    <rdf:rest rdf:nodeID="Nd8fe1b8f07d94fada5907e89d69f66e9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estSousDomaineDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">est un sous-domaine de</rdfs:label>
+    <rdfs:comment xml:lang="fr">Transitive.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N152001aac3874f729ee6c2272867a1e4">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantRecommande"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N27ef1ecb80284fb7b36a405eaf86d7d8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estEncadrePar"/>
+    <owl:onClass rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/maker">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://xmlns.com/foaf/0.1/made"/>
+    <rdfs:label xml:lang="fr">auteur (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N99d1e38d2a784da8be8f5a61810f0cdb">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_SuiviDrones"/>
+    <rdf:rest rdf:nodeID="N4dff8a5039434f768b121bb2e9534cec"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf9ab6a23344f445e963f32ba21b5f2a1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nac46fc511fb84ba5aab58a1d50206919"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Ontologies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_WebSemantique"/>
+    <rdfs:label xml:lang="fr">Ontologies</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/knows">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="fr">connaît (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1f3b27f48fb94490990c1b1050727cc6">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#sujetPrioritaire"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#s"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4fa8d41b90374a33bdb0558ba0b19d07">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Debutant"/>
+    <rdf:rest rdf:nodeID="N8065896080f64ecbb3cfb4c08683716b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf962e7b24a37428298f39a915485b382">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdf:rest rdf:nodeID="Na0af99b84b33481fbf277a6ae066001b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned91e5a0f93f42b187c856a0f3de2701">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estEncadrePar"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na4ecb4d801fc451f8623e4421b454450">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Protege"/>
+    <rdf:rest rdf:nodeID="Nf306164eb69740a7b1b874e3b9d875cf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8805d67e49848529b2038e5cf631044">
+    <rdf:first rdf:nodeID="N491b934c51f544c1a983b1226d12992b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5188c61c857846cbaa4859148c968b66">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_DeepLearning"/>
+    <rdf:rest rdf:nodeID="N4b64bd6d97be43d8a3f1c720479272b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N89c7b84fb0204ccb8f2aa35bf23e2267">
+    <rdf:first rdf:nodeID="N70d4001a4063449782ebc30347ac85da"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#SujetAvance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <owl:equivalentClass rdf:nodeID="Nd496708680a147509cc32d2e9b44023e"/>
+    <rdfs:label xml:lang="fr">Sujet avancé</rdfs:label>
+    <rdfs:comment xml:lang="fr">Classe définie : niveau = Avancé (hasValue).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4b31b36801294ac7b503bc2a1fdcd9a2">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Pub_GrapheRAG"/>
+    <rdf:rest rdf:nodeID="N221c5e84d71f48d1b5d7bac39c73f11a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte"/>
+    <rdfs:label xml:lang="fr">Avancé</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estEncadrePar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadre"/>
+    <rdfs:label xml:lang="fr">est encadré par</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf40eaa2ae4dd49b2beff56fb84a5be54">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdf:rest rdf:nodeID="Nff0f2dbcabb04e55bdac2c0ebaec94ae"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_GraphesConnaissances">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_WebSemantique"/>
+    <rdfs:label xml:lang="fr">Graphes de connaissances</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_WebSemantique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">Web sémantique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3ea23c92abfa483d95ef1f37bce8e6ec">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Sujet_ChatbotRAG"/>
+    <rdf:rest rdf:nodeID="N99d1e38d2a784da8be8f5a61810f0cdb"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Master_Recherche_IA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Formation"/>
+    <rdfs:label xml:lang="fr">Master de recherche en IA et science des données</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Formation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Formation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N16f843870efc43d0ab8c1637f2647b91">
+    <rdf:first rdf:nodeID="N36b8ea1cad5a457da9edd58e6bc6243f"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N458cb7cf7a9d45d896d500c6a919baa5">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estEncadrePar"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#p"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_NLP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <u:estSousDomaineDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_IA"/>
+    <rdfs:label xml:lang="fr">Traitement automatique du langage</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9b739277a21e427fa21df808fc0096f5">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreAssistant"/>
+    <rdf:rest rdf:nodeID="N2c605d1040294e4ebf1ec3a04454a37a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_Securite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <u:faitPartieDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LSI"/>
+    <rdfs:label xml:lang="fr">Équipe Sécurité des réseaux</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6d96805f435a4c98999782aab46f73ae">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#aPlacesDisponibles"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Professeur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:label xml:lang="fr">Professeur</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3ec415211e5b45788903eeeefb9fffc4">
+    <rdf:first rdf:nodeID="Ndb195ae47685435e9f9a3d6f3b83859c"/>
+    <rdf:rest rdf:nodeID="N2698711bb638414295466ea54148d79d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreDeConferences">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:label xml:lang="fr">Maître de conférences</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N376b3eb5083a49d1a7c70dd837817151">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N5da52cf0ec7d400ba9bc339f17490908"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#EtudiantSansRecommandation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EtudiantAvecRecommandation"/>
+    <rdfs:label xml:lang="fr">Étudiant sans recommandation</rdfs:label>
+    <rdfs:comment xml:lang="fr">Remplie par la règle Jena 'sans_recommandation' (négation par l'échec, monde fermé). Vide pour HermiT.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#q">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#nombreMaxEncadrements">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="fr">nombre maximal d'encadrements</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:subClassOf rdf:nodeID="Nae5d438d8f054819a554643ecb6023dc"/>
+    <rdfs:label xml:lang="fr">Enseignant</rdfs:label>
+    <owl:disjointUnionOf rdf:nodeID="N667dc62940cf4c9e815b16942a3f058a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/topic_interest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="fr">intérêt de recherche (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N74b8eaaa7ab647be87ca5aeabb334b12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#moyenneGenerale"/>
+    <owl:someValuesFrom rdf:nodeID="N981159cab042421bbf144cb60fa5ce9a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12b34e5364574f0780825a6697ef5e5b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2bd04476c75c425592690c9785fcae36"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc18d21fd514340898b6865a7c054a40c">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_OpenCV">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">OpenCV</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Equipe_WebSemantique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#EquipeDeRecherche"/>
+    <u:faitPartieDe rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LISA"/>
+    <rdfs:label xml:lang="fr">Équipe Web sémantique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0022cafdf6f84113bf99d6ea7fc1fd66">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdf:rest rdf:nodeID="N89c7b84fb0204ccb8f2aa35bf23e2267"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6b8bd70e38bc4a9ab05bf7cba829f64c">
+    <rdf:first rdf:nodeID="N4ba09286ea46417490cbf73d00593a5b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#aPourDomaine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Publication"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">a pour domaine</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_PyTorch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">PyTorch</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/givenName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="fr">prénom (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbaa638b8c16a4198b78596d7057a4da6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estAttribueA"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4552a53f93e4402090a9f1f1fe6bff2f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur"/>
+    <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N92ad81c1fa2d46cdb5734d0692ba3e86">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Prof_Hamdi"/>
+    <rdf:rest rdf:nodeID="Nf90343f946eb428db2f125e65eb844a8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N981159cab042421bbf144cb60fa5ce9a">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="N6b8bd70e38bc4a9ab05bf7cba829f64c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#pub">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na707d0a9ce4f419c8cbc168cd77301b1">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Ines"/>
+    <rdf:rest rdf:nodeID="N875e2a0c908247c98457b204e3d41de5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#nombreEncadrementsEnCours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+    <rdfs:label xml:lang="fr">nombre d'encadrements en cours</rdfs:label>
+    <rdfs:comment xml:lang="fr">Nombre de mémoires encadrés en ce moment. Il doit être égal au nombre de liens « encadre » de l'enseignant (vérifié par la requête 14). La disponibilité se déduit : nombreEncadrementsEnCours &lt; nombreMaxEncadrements.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N67a693954ab74953913150a46f131187">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N3c06034e06f14ba18068a72d1d629323"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd809507d846840baa4fffae1916af2e3">
+    <rdf:first rdf:nodeID="Ne0d8a363897e49f5ab1deef8ea7aed1c"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N59b3b666a8b748c1a142dbc75270f779">
+    <rdf:first rdf:nodeID="N944dee06ccb24faaa5770ac2c73751e3"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N77ee06aa69484565b4b98d4dbf6ef472">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estMembreDe"/>
+    <rdf:rest rdf:nodeID="N6bf73aa524254f179b7667c81a445e22"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5da52cf0ec7d400ba9bc339f17490908">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdf:rest rdf:nodeID="Nd809507d846840baa4fffae1916af2e3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc9ee666739884ce29b9066da93477af8">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Dom_Securite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdfs:label xml:lang="fr">Sécurité informatique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2804ce66442c49e68683d0139443ac5a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdf:rest rdf:nodeID="N5f2efcc2f9db49748e78d912ba8c5c48"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N68e79f346be84c318a0a1cb30777e235">
+    <rdf:first rdf:nodeID="N48803e29b100469eb2e3f1472df032ad"/>
+    <rdf:rest rdf:nodeID="N16f843870efc43d0ab8c1637f2647b91"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N875e2a0c908247c98457b204e3d41de5">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etu_Omar"/>
+    <rdf:rest rdf:nodeID="N97486a379ecb4864bb933a22cfccc069"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Organization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
+    <rdfs:label xml:lang="fr">Organisation (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#c">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#s">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc0b274cd5f5c4a2680e6636ee16442a3">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N468458536de749fe90baa88b24e5c6cf">
+    <rdf:first rdf:nodeID="N152001aac3874f729ee6c2272867a1e4"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6783e710ed49432c860a51c109fbb800">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nfc8da63028124544a75e8af648210134"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N92db31e0d64549f2825f6cff82e04f7d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estProposePar"/>
+    <owl:onClass rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N823fcdcc449146af92fbb54e2175a936">
+    <rdf:first rdf:nodeID="N377a54969a8841668c7fe9daa404189d"/>
+    <rdf:rest rdf:nodeID="N3516b80aba51420297ee65b3dbfd4e26"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N180d3996a98a43dea3f153599aca86ed">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreDeConferences"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf017720284314763ba3db7ae44ba389b">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur"/>
+    <swrl:argument1 rdf:resource="urn:swrl#s"/>
+    <swrl:argument2 rdf:resource="urn:swrl#g"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9816c379d8ca453f93b1bca228114c81">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2698711bb638414295466ea54148d79d">
+    <rdf:first rdf:nodeID="Nfae5143b427f4e8091ecf31b67b2c949"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N534af29e01d7428fb5e84f84a717f73e">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LISA"/>
+    <rdf:rest rdf:nodeID="Nf15eac7b7bd54af58348c61f794a16d1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5f37c2fe509247c6bab3c51bf9c9875d">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+    <rdf:rest rdf:nodeID="Nc45b1e0f7f594108a45cee431bbcc77e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncf5ef60fc46e4a76b2034b7707e5b64a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ne70496cb6fbb40c4bf423cb101f24df6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndeccb76eeb8d48e9a726b2dfebe93f63">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Avance"/>
+    <rdf:rest rdf:nodeID="Na707d0a9ce4f419c8cbc168cd77301b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a938950b9964428bf4debf9b574960b">
+    <rdf:first rdf:nodeID="Nd094618250b549928fc8523a3e74bbb4"/>
+    <rdf:rest rdf:nodeID="N5de6c3d3271b4a48855575597ad98dbf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8dfce643d8f2491eb0759e328f3bf863">
+    <rdf:first rdf:nodeID="Nb584d61d3956445193d7669b59054051"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0d6e95af67f6442490ae62d38dd05d27">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+    <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estRattacheAuLaboratoire"/>
+    <swrl:argument1 rdf:resource="urn:swrl#e"/>
+    <swrl:argument2 rdf:resource="urn:swrl#l"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N76d9f5aea8f7416db93b467857e37646">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdf:rest rdf:nodeID="N5f37c2fe509247c6bab3c51bf9c9875d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne49253540c0e414995fc33354f9d9c2b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N76d9f5aea8f7416db93b467857e37646"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nad885c73b43944abaa901b707261d967">
+    <rdf:first rdf:nodeID="N33c67ca3f0214a7f9d3ec1b3570b940c"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#estAttribue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#SujetDeMemoire"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="fr">est attribué</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na5c26270554543a3a11ff479dbeb25cb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N7ed803f38fba4e5dbbcf73a2d86f8b0d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2886be3d3a2e4db3a47aaf0dce74f9fe">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Intermediaire"/>
+    <rdf:rest rdf:nodeID="Ndeccb76eeb8d48e9a726b2dfebe93f63"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantRecommande">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Etudiant"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#encadrantPotentiel"/>
+    <rdfs:label xml:lang="fr">a pour encadrant recommandé</rdfs:label>
+    <rdfs:comment xml:lang="fr">Règle R6 : potentiel ET disponible.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N48f1a379d195405b9bf530db297331eb">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#porteSur"/>
+    <rdf:rest rdf:nodeID="N6bd1cfe833004777aa389a888cc23dea"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndbe7d9005f1e4ce7999c6d3212b0abad">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_PyTorch"/>
+    <rdf:rest rdf:nodeID="Na4ecb4d801fc451f8623e4421b454450"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb493a3d7588d4a3ba15882305ec18775">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N905d5034e04d4af8a31de7acce9bacf3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd8fe1b8f07d94fada5907e89d69f66e9">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#MC_Trabelsi"/>
+    <rdf:rest rdf:nodeID="N25246a7b85034c1492d7ef1afd5ed353"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N905d5034e04d4af8a31de7acce9bacf3">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdf:rest rdf:nodeID="Nc885b9a5a14a46bea9318e72cec5690c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62c08fb15d1c41e8b22bb5c3cb1debfd">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#estSousDomaineDe"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc62d8cbc67104871b0287827cb04fe71">
+    <rdf:first rdf:nodeID="Na1d34d6e564a4e13a6e58161376c0031"/>
+    <rdf:rest rdf:nodeID="N3ec415211e5b45788903eeeefb9fffc4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N42531f851fb3449db860511db6a35a28">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+    <swrl:classPredicate rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#PublicationRecente"/>
+    <swrl:argument1 rdf:resource="urn:swrl#pub"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd8e774f2e5544386bc0256737ab6548c">
+    <rdf:first rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+    <rdf:rest rdf:nodeID="Ncfa6154c40134e13aadab140e764cebd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ba09286ea46417490cbf73d00593a5b">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#e">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Comp_Reseaux">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Competence"/>
+    <rdfs:label xml:lang="fr">Administration réseaux</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#p">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Intermediaire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#NiveauDifficulte"/>
+    <rdfs:label xml:lang="fr">Intermédiaire</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfbc48949c7f84a20a8230cc3fe57a6eb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N7e86974b260a4a89a551a0a2325c7cb9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/projet/recommandation-encadrant#MaitreAssistant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Enseignant"/>
+    <rdfs:label xml:lang="fr">Maître assistant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N911a784afdf1430583ad1332ce65e669">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N460e51bea34c4e9e92aaac153f84e0b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Agent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="fr">Agent (FOAF)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N667dc62940cf4c9e815b16942a3f058a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Professeur"/>
+    <rdf:rest rdf:nodeID="Nd796eb5c24bb4eae8745e303026b24c0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ae15ed3ee554b4693605e1ee3622057">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf90343f946eb428db2f125e65eb844a8">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Assistant_Jlassi"/>
+    <rdf:rest rdf:nodeID="Nab6c0108c52c4bd3af557f9970830860"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#l">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na0af99b84b33481fbf277a6ae066001b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Formation"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N32d198a036494e03a694d9f73a96218c">
+    <rdf:first rdf:nodeID="Nc18d21fd514340898b6865a7c054a40c"/>
+    <rdf:rest rdf:nodeID="Nc62d8cbc67104871b0287827cb04fe71"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8065896080f64ecbb3cfb4c08683716b">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Niveau_Intermediaire"/>
+    <rdf:rest rdf:nodeID="N19c45f20f59945c8a11bb0a2f0cc56f9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na63da59b3e7f4aa09d76ef5453db4ab6">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#DomaineRecherche"/>
+    <rdf:rest rdf:nodeID="Nac1b984bfa6844caa9225def7debfe5e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:swrl#d">
+    <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf15eac7b7bd54af58348c61f794a16d1">
+    <rdf:first rdf:resource="http://www.semanticweb.org/projet/recommandation-encadrant#Labo_LSI"/>
+    <rdf:rest rdf:nodeID="Ned252d93e9084daf89c64d6c3f3ccfa6"/>
+  </rdf:Description>
+</rdf:RDF>
