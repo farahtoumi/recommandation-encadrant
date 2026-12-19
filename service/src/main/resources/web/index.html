@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommandation d'encadrant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Direction : la fiche de bibliothèque et le surlignage jaune de Protégé.
+     Les surfaces restent neutres (encre), la couleur est réservée aux faits déduits. */
+  :root {
+    --fond: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eef0f3;
+    --ligne: rgba(23, 31, 46, 0.10);
+    --ligne-forte: rgba(23, 31, 46, 0.18);
+    --texte: #171f2e;
+    --texte-2: #4a5466;
+    --texte-3: #6f7889;
+    --encre: #24508f;          /* seul accent de l'interface : action principale, sélection */
+    --encre-fonce: #1b3f72;
+    --encre-clair: #e6edf6;
+    --deduit: #fff0a3;          /* surlignage « fait déduit », comme les faits inférés de Protégé */
+    --deduit-texte: #5a4500;
+    --ok: #2f6f4e;
+    --alerte: #93560f;
+    --erreur: #a63d32;
+    --erreur-clair: #f8e9e7;
+    --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --serif: "Source Serif 4", Georgia, serif;
+    --mono: "Source Code Pro", Consolas, "Courier New", monospace;
+    --r-controle: 8px;
+    --r-carte: 12px;
+    --rapide: 120ms;
+    --courbe: cubic-bezier(0.2, 0, 0, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; background: var(--fond); color: var(--texte); }
+  h1, h2, h3, p { margin: 0; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+  /* ---------- En-tête et onglets ---------- */
+  .entete { background: var(--surface); border-bottom: 1px solid var(--ligne); }
+  .entete-haut { max-width: 1200px; margin: 0 auto; padding: 20px 32px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .entete h1 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; }
+  .entete-haut p { color: var(--texte-3); font-size: 14px; }
+  .moteur { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texte-2); }
+  .moteur::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--texte-3); }
+  .moteur.ok::before { background: var(--ok); }
+  .moteur.ko::before { background: var(--erreur); }
+  nav { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; gap: 4px; overflow-x: auto; }
+  nav button { border: 0; background: none; padding: 16px 12px 12px; font-size: 15px; color: var(--texte-2); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--rapide) var(--courbe), border-color var(--rapide) var(--courbe); }
+  nav button:hover { color: var(--texte); }
+  nav button.actif { color: var(--encre); border-bottom-color: var(--encre); font-weight: 500; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px; }
+  .vue { display: none; } .vue.active { display: block; }
+  .titre-vue { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .titre-vue h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; }
+  .titre-vue p { color: var(--texte-2); max-width: 64ch; margin-top: 8px; }
+  .legende { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texte-2); }
+  .legende mark { padding: 0 8px; }
+
+  /* Signature : un fait déduit par le moteur est surligné en jaune, partout et uniquement là */
+  mark, .deduit { background: var(--deduit); color: var(--deduit-texte); border-radius: 4px; padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* ---------- Vue 1 : fiche étudiant + encadrants ---------- */
+  .grille { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .fiche { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-carte); padding: 24px; position: sticky; top: 24px; }
+  label { display: block; font-size: 14px; color: var(--texte-2); margin-bottom: 8px; }
+  select, input[type=text], input[type=number], textarea { width: 100%; font-size: 15px; padding: 8px 12px; min-height: 40px; border: 1px solid var(--ligne-forte); border-radius: var(--r-controle); background: var(--surface); transition: border-color var(--rapide) var(--courbe); }
+  select:hover, input:hover, textarea:hover { border-color: var(--texte-3); }
+  .fiche-nom { font-family: var(--serif); font-size: 22px; line-height: 1.3; margin-top: 20px; }
+  .fiche-meta { color: var(--texte-3); font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .rubrique { margin-top: 20px; }
+  .rubrique h3 { font-size: 14px; font-weight: 500; color: var(--texte-2); margin-bottom: 8px; }
+  .etiquettes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .etiquette { font-size: 14px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--texte); }
+  .etiquette.deduit { background: var(--deduit); color: var(--deduit-texte); }
+  .rien { color: var(--texte-3); font-size: 14px; }
+
+  .section-reco + .section-reco { margin-top: 40px; }
+  .section-reco > h3 { font-size: 18px; font-weight: 500; margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .section-reco > h3 .compte { font-size: 14px; font-weight: 400; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+  .section-reco > p.aide { color: var(--texte-2); font-size: 15px; margin: -4px 0 12px; }
+
+  /* Le moment : la carte de l'encadrant avec son chemin de preuve */
+  .encadrant { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-carte); padding: 24px; }
+  .encadrant + .encadrant { margin-top: 16px; }
+  .encadrant-haut { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+  .rang { font-family: var(--serif); font-size: 22px; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+  .encadrant h4 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; }
+  .encadrant-haut .deduit { font-size: 14px; padding: 2px 8px; white-space: nowrap; }
+  .mesure { margin: 12px 0 0 44px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-size: 14px; color: var(--texte-2); font-variant-numeric: tabular-nums; }
+  .jauge { width: 160px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .jauge span { display: block; height: 100%; border-radius: 3px; background: var(--encre); }
+  .mesure strong { color: var(--texte); font-weight: 500; }
+
+  .preuves { list-style: none; margin: 20px 0 0 44px; padding: 0; border-top: 1px solid var(--ligne); }
+  .preuve { padding: 12px 0; border-bottom: 1px solid var(--ligne); display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 4px 16px; }
+  .preuve:last-child { border-bottom: 0; padding-bottom: 0; }
+  .preuve-type { font-size: 14px; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+  .preuve-titre { font-size: 15px; }
+  .chemin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; color: var(--texte-2); }
+  .noeud { padding: 0 8px; border: 1px solid var(--ligne-forte); border-radius: 6px; background: var(--surface); color: var(--texte); white-space: nowrap; }
+  .lien { color: var(--texte-3); white-space: nowrap; }
+
+  .liste { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-carte); }
+  .ligne-liste { padding: 12px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .ligne-liste + .ligne-liste { border-top: 1px solid var(--ligne); }
+  .ligne-liste span { color: var(--texte-3); font-size: 14px; text-align: right; }
+  .note { padding: 16px 20px; border-radius: var(--r-carte); background: var(--surface); border: 1px solid var(--ligne); color: var(--texte-2); }
+
+  /* ---------- Tableaux ---------- */
+  .defile { overflow-x: auto; background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-carte); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 14px; font-weight: 500; color: var(--texte-2); padding: 12px 16px; border-bottom: 1px solid var(--ligne-forte); background: var(--surface); white-space: nowrap; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--ligne); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.nombre, th.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+  .etat { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .etat::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--texte-3); }
+  .etat.oui::before { background: var(--ok); }
+  .etat.non::before { background: var(--alerte); }
+  .etat.erreur::before { background: var(--erreur); }
+  .mot-deduit + .mot-deduit { margin-left: 4px; }
+
+  /* ---------- Requête SPARQL ---------- */
+  .barre-requete { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+  textarea { font-family: var(--mono); font-size: 14px; line-height: 1.6; min-height: 280px; padding: 12px 16px; resize: vertical; }
+  .resultat-titre { color: var(--texte-2); font-size: 14px; margin: 24px 0 8px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Boutons et messages ---------- */
+  .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: var(--r-controle); border: 1px solid var(--encre); background: var(--encre); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color var(--rapide) var(--courbe), transform var(--rapide) var(--courbe); }
+  .bouton:hover { background: var(--encre-fonce); }
+  .bouton:active { transform: scale(0.98); }
+  .message { padding: 12px 16px; border-radius: var(--r-controle); font-size: 15px; margin: 16px 0; }
+  .message.erreur { background: var(--erreur-clair); color: var(--erreur); }
+  .message.info { background: var(--encre-clair); color: var(--encre-fonce); }
+  .message.ok { background: var(--surface); border: 1px solid var(--ligne); border-left: 4px solid var(--ok); color: var(--texte); }
+
+  /* ---------- Ajouter ---------- */
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .formulaire { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-carte); padding: 24px; }
+  .formulaire h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; }
+  .formulaire > p { color: var(--texte-2); font-size: 15px; margin: 4px 0 20px; }
+  .champ { margin-bottom: 16px; }
+  .champs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .cases label { display: flex; gap: 8px; align-items: flex-start; color: var(--texte); font-size: 15px; margin: 0; padding: 4px 0; cursor: pointer; }
+  .cases input { margin-top: 4px; accent-color: var(--encre); }
+  .cases small { color: var(--texte-3); font-size: 13px; display: block; }
+  pre.update { background: var(--surface-2); color: var(--texte); border: 1px solid var(--ligne); padding: 16px; border-radius: var(--r-controle); font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; margin: 0; }
+
+  @media (max-width: 860px) {
+    .grille, .deux { grid-template-columns: 1fr; }
+    .fiche { position: static; }
+  }
+  @media (max-width: 600px) {
+    .entete-haut, nav, main { padding-left: 16px; padding-right: 16px; }
+    main { padding-top: 24px; }
+    .titre-vue h2 { font-size: 24px; }
+    .encadrant { padding: 20px 16px; }
+    .encadrant-haut { grid-template-columns: 24px minmax(0, 1fr); }
+    .encadrant-haut .deduit { grid-column: 2; justify-self: start; }
+    .mesure, .preuves { margin-left: 0; }
+    .jauge { width: 100%; }
+    .ligne-liste { flex-direction: column; gap: 4px; }
+    .ligne-liste span { text-align: left; }
+    .preuve { grid-template-columns: 1fr; }
+    .chemin { grid-column: 1; }
+    .cases, .champs-2 { grid-template-columns: 1fr; }
+    .barre-requete { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="entete-haut">
+    <div>
+      <h1>Recommandation d'encadrant de mémoire</h1>
+      <p>Master de recherche en intelligence artificielle</p>
+    </div>
+    <span class="moteur" id="moteur">Connexion au moteur</span>
+  </div>
+  <nav aria-label="Sections">
+    <button class="actif" data-vue="vue-reco">Recommandations</button>
+    <button data-vue="vue-ens">Enseignants</button>
+    <button data-vue="vue-ctrl">Contrôles</button>
+    <button data-vue="vue-sparql">Requête SPARQL</button>
+    <button data-vue="vue-ajout">Ajouter</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Recommandations par étudiant -->
+  <section id="vue-reco" class="vue active">
+    <div class="titre-vue">
+      <div>
+        <h2>Encadrants pour un étudiant</h2>
+        <p>Choisissez un étudiant. Chaque encadrant recommandé vient avec ses preuves : la publication ou le sujet qui correspond à un intérêt, directement ou par un sous-domaine.</p>
+      </div>
+      <span class="legende"><mark>Surligné</mark> déduit par le moteur</span>
+    </div>
+    <div class="grille">
+      <aside class="fiche">
+        <label for="choix-etudiant">Étudiant</label>
+        <select id="choix-etudiant"></select>
+        <div id="profil"></div>
+      </aside>
+      <div id="recommandations"></div>
+    </div>
+  </section>
+
+  <!-- 2. Enseignants -->
+  <section id="vue-ens" class="vue">
+    <div class="titre-vue">
+      <div>
+        <h2>Enseignants</h2>
+        <p>L'expertise vient des publications de 2022 ou après, puis remonte vers les domaines parents. Le laboratoire vient de l'équipe de recherche.</p>
+      </div>
+      <span class="legende"><mark>Surligné</mark> déduit par le moteur</span>
+    </div>
+    <div class="defile" id="table-enseignants"></div>
+  </section>
+
+  <!-- 3. Contrôles -->
+  <section id="vue-ctrl" class="vue">
+    <div class="titre-vue">
+      <div>
+        <h2>Contrôles</h2>
+        <p>Données incohérentes repérées par les règles de contrôle, et étudiants pour qui aucun encadrant disponible ne correspond.</p>
+      </div>
+    </div>
+    <div id="table-controles"></div>
+  </section>
+
+  <!-- 4. Requête libre -->
+  <section id="vue-sparql" class="vue">
+    <div class="titre-vue">
+      <div>
+        <h2>Requête SPARQL</h2>
+        <p>Une requête SELECT porte sur le modèle inféré : les relations calculées par les règles s'interrogent comme des faits écrits.</p>
+      </div>
+    </div>
+    <div class="barre-requete">
+      <div>
+        <label for="exemples">Exemple</label>
+        <select id="exemples"></select>
+      </div>
+      <button class="bouton" id="executer">Exécuter la requête</button>
+    </div>
+    <textarea id="texte-sparql" spellcheck="false" aria-label="Requête SPARQL"></textarea>
+    <div id="resultat-sparql"></div>
+  </section>
+
+  <!-- 5. Ajouter des faits -->
+  <section id="vue-ajout" class="vue">
+    <div class="titre-vue">
+      <div>
+        <h2>Ajouter des informations</h2>
+        <p>Le formulaire devient une requête SPARQL INSERT DATA. On saisit seulement des faits de base : le moteur en déduit aussitôt l'expertise et les recommandations. Les ajouts durent jusqu'au redémarrage de Fuseki ; pour les garder, saisissez-les dans Protégé.</p>
+      </div>
+    </div>
+    <div class="deux">
+      <form class="formulaire" id="form-etudiant">
+        <h3>Nouvel étudiant</h3>
+        <p>Inscrit au Master de recherche en IA. Ses encadrants s'affichent après l'ajout.</p>
+        <div class="champs-2">
+          <div class="champ"><label for="f-prenom">Prénom</label><input type="text" id="f-prenom" name="prenom" required maxlength="60" autocomplete="off"></div>
+          <div class="champ"><label for="f-nom">Nom</label><input type="text" id="f-nom" name="nom" required maxlength="60" autocomplete="off"></div>
+        </div>
+        <div class="champs-2">
+          <div class="champ"><label for="f-matricule">Matricule</label><input type="text" id="f-matricule" name="matricule" required maxlength="30" placeholder="MR2026-050" autocomplete="off"></div>
+          <div class="champ"><label for="f-moyenne">Moyenne sur 20</label><input type="number" id="f-moyenne" name="moyenne" required min="0" max="20" step="0.25"></div>
+        </div>
+        <fieldset class="champ" style="border:0;padding:0;margin:0 0 16px">
+          <legend style="font-size:14px;color:var(--texte-2);margin-bottom:8px;padding:0">Domaines d'intérêt, au moins un</legend>
+          <div class="cases" id="f-interets"></div>
+        </fieldset>
+        <button class="bouton" type="submit">Ajouter l'étudiant</button>
+      </form>
+      <form class="formulaire" id="form-publication">
+        <h3>Nouvelle publication</h3>
+        <p>Une publication de 2022 ou après donne à l'enseignant une expertise dans son domaine et dans les domaines parents.</p>
+        <div class="champ"><label for="f-enseignant">Enseignant</label><select id="f-enseignant" name="enseignant"></select></div>
+        <div class="champ"><label for="f-titre">Titre</label><input type="text" id="f-titre" name="titre" required maxlength="200" autocomplete="off"></div>
+        <div class="champs-2">
+          <div class="champ"><label for="f-annee">Année</label><input type="number" id="f-annee" name="annee" required min="1950" max="2100" value="2026"></div>
+          <div class="champ"><label for="f-domaine">Domaine</label><select id="f-domaine" name="domaine"></select></div>
+        </div>
+        <button class="bouton" type="submit">Ajouter la publication</button>
+      </form>
+    </div>
+    <div id="resultat-ajout"></div>
+  </section>
+</main>
+
+<script>
+const PREFIXES = `PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+`;
+const EXEMPLES = {
+  "Pourquoi chaque encadrant est recommandé": `SELECT ?etudiant ?interet ?encadrant ?publication ?domainePublication ?compatibilite
+WHERE {
+  ?e u:encadrantRecommande ?p ; foaf:topic_interest ?i ; rdfs:label ?etudiant .
+  ?p rdfs:label ?encadrant ; foaf:made ?pub .
+  ?pub a u:PublicationRecente ; u:aPourDomaine ?d ; u:titre ?publication .
+  ?d u:estSousDomaineDe* ?i .
+  ?i rdfs:label ?interet . ?d rdfs:label ?domainePublication .
+  BIND(IF(?d = ?i, "directe", "indirecte (sous-domaine)") AS ?compatibilite)
+}
+ORDER BY ?etudiant`,
+  "Classement des encadrants par score": `SELECT ?etudiant ?encadrant
+       ((2 * COUNT(DISTINCT ?directe)) + COUNT(DISTINCT ?indirecte) AS ?score) ?places
+WHERE {
+  ?e u:encadrantRecommande ?p ; foaf:topic_interest ?i ; rdfs:label ?etudiant .
+  ?p rdfs:label ?encadrant ; u:nombreMaxEncadrements ?max ; u:nombreEncadrementsEnCours ?n .
+  BIND(?max - ?n AS ?places)
+      { ?p foaf:made ?preuve . ?preuve a u:PublicationRecente ; u:aPourDomaine ?d . }
+      UNION
+      { ?p u:propose ?preuve . ?preuve a u:SujetLibre ; u:porteSur ?d .
+        FILTER NOT EXISTS { ?preuve u:porteSur ?d2 . ?d2 u:estSousDomaineDe ?d } }
+      ?d u:estSousDomaineDe* ?i .
+      # une preuve est « directe » si son domaine est un intérêt de l'étudiant
+      BIND(IF(?d = ?i, ?preuve, ?rien) AS ?directe)
+      BIND(IF(?d != ?i, ?preuve, ?rien) AS ?indirecte)
+}
+GROUP BY ?etudiant ?encadrant ?places
+ORDER BY ?etudiant DESC(?score) DESC(?places)`,
+  "Disponibilité calculée à partir des encadrements réels": `SELECT ?enseignant ?quota ?enCoursDeclare ?liensReels ?placesRestantes ?disponibleDeclare ?verification
+WHERE {
+  { SELECT ?p (COUNT(?e) AS ?liensReels)
+    WHERE { ?p a u:Enseignant . OPTIONAL { ?p u:encadre ?e } }
+    GROUP BY ?p }
+  ?p rdfs:label ?enseignant ;
+     u:nombreMaxEncadrements ?quota ;
+     u:nombreEncadrementsEnCours ?enCoursDeclare ;
+     u:aPlacesDisponibles ?disponibleDeclare .
+  BIND (?quota - ?liensReels AS ?placesRestantes)
+  BIND (IF(?liensReels = ?enCoursDeclare && (?placesRestantes > 0) = ?disponibleDeclare,
+           "cohérent", "INCOHÉRENT") AS ?verification)
+}
+ORDER BY DESC(?placesRestantes)`,
+  "SELECT : les enseignants et leur grade": `SELECT ?enseignant ?grade
+WHERE {
+  ?p a ?g ; rdfs:label ?enseignant .
+  ?g rdfs:subClassOf u:Enseignant ; rdfs:label ?grade .
+  FILTER (?g IN (u:Professeur, u:MaitreDeConferences, u:MaitreAssistant, u:Assistant))
+}
+ORDER BY ?enseignant`,
+  "FILTER : les étudiants qui ont au moins 14": `SELECT ?etudiant ?moyenne
+WHERE {
+  ?e a u:Etudiant ; rdfs:label ?etudiant ; u:moyenneGenerale ?moyenne .
+  FILTER (?moyenne >= 14)
+}
+ORDER BY DESC(?moyenne)`,
+  "OPTIONAL : les enseignants et leur laboratoire": `SELECT ?enseignant ?laboratoire
+WHERE {
+  ?p a u:Enseignant ; rdfs:label ?enseignant .
+  OPTIONAL { ?p u:appartientAuLaboratoire ?l . ?l rdfs:label ?laboratoire }
+}
+ORDER BY ?enseignant`,
+  "UNION : qui est lié au domaine Ontologies": `SELECT ?personne ?lien
+WHERE {
+  { ?x foaf:topic_interest u:Dom_Ontologies . BIND("intérêt (étudiant)" AS ?lien) }
+  UNION
+  { ?x u:aExpertiseEn u:Dom_Ontologies . BIND("expertise (enseignant)" AS ?lien) }
+  ?x rdfs:label ?personne .
+}`,
+  "ORDER BY et LIMIT : les 3 publications les plus récentes": `SELECT ?publication ?annee
+WHERE {
+  ?d a u:Publication ; u:titre ?publication ; u:anneePublication ?annee .
+}
+ORDER BY DESC(?annee)
+LIMIT 3`,
+  "COUNT et GROUP BY : les sujets proposés par enseignant": `SELECT ?enseignant (COUNT(?s) AS ?nbSujets)
+WHERE {
+  ?p u:propose ?s ; rdfs:label ?enseignant .
+}
+GROUP BY ?enseignant
+ORDER BY DESC(?nbSujets)`,
+  "FILTER NOT EXISTS : les enseignants sans sujet": `SELECT ?enseignant
+WHERE {
+  ?p a u:Enseignant ; rdfs:label ?enseignant .
+  FILTER NOT EXISTS { ?p u:propose ?s }
+}`,
+  "Encadrant recommandé de chaque étudiant (R2, R5, R6)": `SELECT ?etudiant ?encadrant
+WHERE {
+  ?e u:encadrantRecommande ?p .
+  ?e rdfs:label ?etudiant . ?p rdfs:label ?encadrant .
+}
+ORDER BY ?etudiant`,
+  "Expertise déduite des publications récentes (R1, R1b)": `SELECT ?enseignant ?domaine
+WHERE {
+  ?p u:aExpertiseEn ?d .
+  ?p rdfs:label ?enseignant . ?d rdfs:label ?domaine .
+}
+ORDER BY ?enseignant ?domaine`,
+  "Chemin de propriétés : les domaines parents de Apprentissage profond": `SELECT ?parent
+WHERE {
+  u:Dom_DeepLearning u:estSousDomaineDe+ ?g .
+  ?g rdfs:label ?parent .
+}`,
+  "Étudiants sans recommandation": `SELECT ?etudiant WHERE {
+  ?e a u:EtudiantSansRecommandation ; rdfs:label ?etudiant .
+}`
+};
+
+const $ = (id) => document.getElementById(id);
+const echap = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = (ligne, v) => ligne[v] ? ligne[v].value : "";
+const local = (iri) => iri.includes("#") ? iri.split("#").pop() : iri;
+const nombre = (x) => Number(x).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const de = (nom) => (/^[aeiouyhâéèêîôû]/i.test(nom) ? "d'" : "de ") + nom;
+const pluriel = (n, mot) => `${n} ${mot}${Number(n) > 1 ? "s" : ""}`;
+
+async function api(chemin, options) {
+  const r = await fetch(chemin, options);
+  const donnees = await r.json();
+  if (!r.ok) throw new Error(donnees.erreur || ("Erreur " + r.status));
+  return donnees;
+}
+function lignes(json) { return json.results.bindings; }
+function erreur(cible, e) { $(cible).innerHTML = `<div class="message erreur">${echap(e.message)}</div>`; }
+
+// ---------- Navigation ----------
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("actif", x === b));
+  document.querySelectorAll(".vue").forEach(v => v.classList.toggle("active", v.id === b.dataset.vue));
+  if (b.dataset.vue === "vue-ens") chargerEnseignants();
+  if (b.dataset.vue === "vue-ctrl") chargerControles();
+  if (b.dataset.vue === "vue-ajout") chargerFormulaires();
+}));
+function ouvrirVue(id) { document.querySelector(`nav button[data-vue="${id}"]`).click(); }
+
+// ---------- 1. Recommandations ----------
+let moyennes = {};
+async function chargerEtudiants(choisi) {
+  try {
+    const json = await api("/api/etudiants");
+    moyennes = {};
+    lignes(json).forEach(l => { moyennes[local(val(l, "etudiant"))] = val(l, "moyenne"); });
+    $("choix-etudiant").innerHTML = lignes(json).map(l =>
+      `<option value="${echap(local(val(l, "etudiant")))}">${echap(val(l, "nom"))}</option>`).join("");
+    if (choisi) $("choix-etudiant").value = choisi;
+    await afficherEtudiant();
+  } catch (e) { erreur("recommandations", e); }
+}
+
+function etiquettes(valeurs, deduit) {
+  if (!valeurs.length) return '<span class="rien">Aucune</span>';
+  return `<div class="etiquettes">${valeurs.map(v => `<span class="etiquette${deduit ? " deduit" : ""}">${echap(v)}</span>`).join("")}</div>`;
+}
+
+function carteEncadrant(l, rang, info, preuves, scoreMax, prenom) {
+  const score = Number(info?.score ?? 0);
+  const largeur = scoreMax ? Math.max(8, Math.round(score / scoreMax * 100)) : 0;
+  const lignesPreuves = preuves.map(p => {
+    const directe = val(p, "compatibilite") === "directe";
+    const quand = val(p, "annee") ? `${val(p, "type")} ${val(p, "annee")}` : val(p, "type");
+    const chemin = directe
+      ? `<span class="noeud">${echap(val(p, "domaine"))}</span><span class="lien">intérêt ${echap(de(prenom))}, compatibilité directe</span>`
+      : `<span class="noeud">${echap(val(p, "domaine"))}</span><span class="lien">sous-domaine de</span><span class="noeud">${echap(val(p, "interet"))}</span><span class="lien">intérêt ${echap(de(prenom))}, compatibilité indirecte</span>`;
+    return `<li class="preuve"><span class="preuve-type">${echap(quand)}</span><span class="preuve-titre">${echap(val(p, "preuve"))}</span><div class="chemin">${chemin}</div></li>`;
+  }).join("");
+  return `<article class="encadrant">
+    <div class="encadrant-haut"><span class="rang">${rang}</span><h4>${echap(val(l, "libelle"))}</h4><span class="deduit">Recommandé</span></div>
+    ${info ? `<div class="mesure"><div class="jauge" aria-hidden="true"><span style="width:${largeur}%"></span></div>
+      <span>Score <strong>${score}</strong></span><span>${info.places} ${Number(info.places) > 1 ? "places restantes" : "place restante"}</span></div>` : ""}
+    ${lignesPreuves ? `<ul class="preuves">${lignesPreuves}</ul>` : ""}
+  </article>`;
+}
+
+async function afficherEtudiant() {
+  const id = $("choix-etudiant").value;
+  if (!id) return;
+  try {
+    const [profil, reco, classement, explication] = await Promise.all([
+      api(`/api/etudiants/${id}/profil`), api(`/api/etudiants/${id}/recommandations`),
+      api(`/api/etudiants/${id}/classement`), api(`/api/etudiants/${id}/explication`)]);
+    const scores = {};
+    lignes(classement).forEach((l, rang) => { scores[val(l, "p")] = { score: val(l, "score"), places: val(l, "places"), rang }; });
+    const preuves = {};
+    lignes(explication).forEach(l => (preuves[val(l, "p")] ??= []).push(l));
+
+    const nom = $("choix-etudiant").selectedOptions[0]?.textContent || "";
+    const prenom = nom.split(" ")[0];
+    const parRubrique = {};
+    lignes(profil).forEach(l => (parRubrique[val(l, "rubrique")] ??= []).push(val(l, "valeur")));
+    $("profil").innerHTML = `<p class="fiche-nom">${echap(nom)}</p>` +
+      (moyennes[id] ? `<p class="fiche-meta">Moyenne ${nombre(moyennes[id])} sur 20</p>` : "") +
+      `<div class="rubrique"><h3>Intérêts</h3>${etiquettes(parRubrique["Intérêt"] || [], false)}</div>` +
+      `<div class="rubrique"><h3>Compétences</h3>${etiquettes(parRubrique["Compétence"] || [], false)}</div>` +
+      `<div class="rubrique"><h3>Classes déduites</h3>${etiquettes(parRubrique["Classe inférée"] || [], true)}</div>`;
+
+    const groupes = {};
+    lignes(reco).forEach(l => (groupes[val(l, "relation")] ??= []).push(l));
+    const encadrants = (groupes["1 Encadrant recommandé"] || []).slice().sort((a, b) =>
+      (scores[val(a, "cible")]?.rang ?? 99) - (scores[val(b, "cible")]?.rang ?? 99));
+    const scoreMax = Math.max(0, ...Object.values(scores).map(s => Number(s.score)));
+
+    let html = `<section class="section-reco"><h3>Encadrants recommandés <span class="compte">${encadrants.length}</span></h3>`;
+    html += encadrants.length
+      ? encadrants.map((l, i) => carteEncadrant(l, i + 1, scores[val(l, "cible")], preuves[val(l, "cible")] || [], scoreMax, prenom)).join("")
+      : `<div class="note">Aucun encadrant disponible n'est expert des domaines ${echap(de(prenom))}. Un enseignant qui publie dans ces domaines, ou une place qui se libère, changera ce résultat.</div>`;
+    html += `</section>`;
+
+    const liste = (cle, titre, aide) => {
+      const items = groupes[cle];
+      if (!items) return "";
+      return `<section class="section-reco"><h3>${titre} <span class="compte">${items.length}</span></h3>` +
+        (aide ? `<p class="aide">${aide}</p>` : "") +
+        `<div class="liste">${items.map(l => `<div class="ligne-liste"><div>${echap(val(l, "libelle"))}</div>` +
+          (val(l, "detail") ? `<span>Proposé par ${echap(val(l, "detail"))}</span>` : "") + `</div>`).join("")}</div></section>`;
+    };
+    html += liste("2 Encadrant potentiel, sans place", "Experts sans place libre", "Ils correspondent aux intérêts, mais leur quota d'encadrement est atteint.");
+    html += liste("3 Sujet prioritaire", "Sujets prioritaires", "Sujets libres qui portent sur un intérêt et dont l'étudiant maîtrise les compétences.");
+    html += liste("4 Sujet recommandé", "Autres sujets recommandés", "");
+    html += liste("5 Laboratoire de rattachement", "Laboratoire de rattachement", "");
+    $("recommandations").innerHTML = html;
+  } catch (e) { erreur("recommandations", e); }
+}
+$("choix-etudiant").addEventListener("change", afficherEtudiant);
+
+// ---------- 2. Enseignants ----------
+async function chargerEnseignants() {
+  try {
+    const json = await api("/api/enseignants");
+    $("table-enseignants").innerHTML = `<table><thead><tr><th>Enseignant</th><th>Grade</th><th>Laboratoire</th>
+      <th>Disponibilité</th><th>Expertise déduite</th><th class="nombre">Recommandé à</th></tr></thead><tbody>` +
+      lignes(json).map(l => {
+        const expertise = val(l, "expertise") ? val(l, "expertise").split(", ").map(d => `<mark class="mot-deduit">${echap(d)}</mark>`).join(" ") : '<span class="rien">Aucune</span>';
+        return `<tr><td>${echap(val(l, "nom"))}</td><td>${echap(val(l, "grade"))}</td>
+        <td>${val(l, "laboratoire") ? `<mark>${echap(val(l, "laboratoire"))}</mark>` : '<span class="rien">Aucun</span>'}</td>
+        <td>${val(l, "disponible") === "true" ? '<span class="etat oui">Disponible</span>' : '<span class="etat non">Complet</span>'}</td>
+        <td>${expertise}</td>
+        <td class="nombre">${pluriel(val(l, "nbRecommandations"), "étudiant")}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+  } catch (e) { erreur("table-enseignants", e); }
+}
+
+// ---------- 3. Contrôles ----------
+async function chargerControles() {
+  try {
+    const l = lignes(await api("/api/controles"));
+    $("table-controles").innerHTML = l.length ? `<div class="defile"><table><thead><tr><th>Type</th><th>Concerne</th><th>Raison</th></tr></thead><tbody>` +
+      l.map(x => `<tr><td><span class="etat ${val(x, "type") === "Incohérence" ? "erreur" : "non"}">${echap(val(x, "type"))}</span></td>
+        <td>${echap(val(x, "libelle") || local(val(x, "individu")))}</td><td>${echap(val(x, "raison"))}</td></tr>`).join("") + `</tbody></table></div>`
+      : '<div class="note">Aucune incohérence, et chaque étudiant a au moins un encadrant recommandé.</div>';
+  } catch (e) { erreur("table-controles", e); }
+}
+
+// ---------- 4. Requête SPARQL libre ----------
+const GROUPES_EXEMPLES = { "Raisonnement du projet": [], "Syntaxe SPARQL": [] };
+Object.keys(EXEMPLES).forEach(k => GROUPES_EXEMPLES[/^(SELECT|FILTER|OPTIONAL|UNION|ORDER|COUNT|Chemin)/.test(k) ? "Syntaxe SPARQL" : "Raisonnement du projet"].push(k));
+$("exemples").innerHTML = Object.entries(GROUPES_EXEMPLES).map(([g, ks]) =>
+  `<optgroup label="${echap(g)}">${ks.map(k => `<option>${echap(k)}</option>`).join("")}</optgroup>`).join("");
+$("exemples").addEventListener("change", () => { $("texte-sparql").value = PREFIXES + EXEMPLES[$("exemples").value]; });
+$("texte-sparql").value = PREFIXES + Object.values(EXEMPLES)[0];
+
+$("executer").addEventListener("click", async () => {
+  $("resultat-sparql").innerHTML = '<p class="resultat-titre">Exécution en cours</p>';
+  try {
+    const json = await api("/api/sparql", { method: "POST", body: $("texte-sparql").value,
+                                            headers: { "Content-Type": "application/sparql-query; charset=utf-8" } });
+    const vars = json.head.vars, l = lignes(json);
+    $("resultat-sparql").innerHTML = `<p class="resultat-titre">${pluriel(l.length, "résultat")}</p><div class="defile"><table><thead><tr>` +
+      vars.map(v => `<th>${echap(v)}</th>`).join("") + `</tr></thead><tbody>` +
+      l.map(x => `<tr>${vars.map(v => `<td>${echap(x[v] ? (x[v].type === "uri" ? local(x[v].value) : x[v].value) : "")}</td>`).join("")}</tr>`).join("") +
+      `</tbody></table></div>`;
+  } catch (e) { erreur("resultat-sparql", e); }
+});
+
+// ---------- 5. Ajouter ----------
+let formulairesCharges = false;
+async function chargerFormulaires() {
+  if (formulairesCharges) return; // ne pas effacer ce que l'utilisateur a déjà choisi
+  try {
+    const [domaines, enseignants] = await Promise.all([api("/api/domaines"), api("/api/enseignants")]);
+    $("f-interets").innerHTML = lignes(domaines).map(l =>
+      `<label><input type="checkbox" name="interet" value="${echap(local(val(l, "domaine")))}"><span>${echap(val(l, "nom"))}` +
+      (val(l, "parent") ? `<small>dans ${echap(val(l, "parent"))}</small>` : "") + `</span></label>`).join("");
+    $("f-domaine").innerHTML = lignes(domaines).map(l =>
+      `<option value="${echap(local(val(l, "domaine")))}">${echap(val(l, "nom"))}</option>`).join("");
+    $("f-enseignant").innerHTML = lignes(enseignants).map(l =>
+      `<option value="${echap(local(val(l, "enseignant")))}">${echap(val(l, "nom"))}</option>`).join("");
+    formulairesCharges = true;
+  } catch (e) { erreur("resultat-ajout", e); }
+}
+
+async function envoyerFormulaire(formulaire, chemin) {
+  const donnees = new URLSearchParams(new FormData(formulaire));
+  return api(chemin, { method: "POST", body: donnees,
+                       headers: { "Content-Type": "application/x-www-form-urlencoded; charset=utf-8" } });
+}
+const blocRequete = (r) => `<p class="resultat-titre">Requête envoyée au moteur</p><pre class="update">${echap(r.requete)}</pre>`;
+
+$("form-etudiant").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    if (!ev.target.querySelector("input[name=interet]:checked")) throw new Error("Cochez au moins un domaine d'intérêt.");
+    const r = await envoyerFormulaire(ev.target, "/api/ajout/etudiant");
+    ev.target.reset();
+    await chargerEtudiants(r.id);
+    $("resultat-ajout").innerHTML = `<div class="message ok">Étudiant ajouté sous l'identifiant ${echap(r.id)}. Ses encadrants sont affichés dans Recommandations.</div>` + blocRequete(r);
+    ouvrirVue("vue-reco");
+  } catch (e) { erreur("resultat-ajout", e); }
+});
+
+$("form-publication").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    const r = await envoyerFormulaire(ev.target, "/api/ajout/publication");
+    ev.target.reset();
+    $("resultat-ajout").innerHTML = `<div class="message ok">Publication ajoutée sous l'identifiant ${echap(r.id)}. L'expertise et les recommandations sont recalculées.</div>` + blocRequete(r);
+    chargerEtudiants($("choix-etudiant").value);
+  } catch (e) { erreur("resultat-ajout", e); }
+});
+
+// ---------- Démarrage ----------
+api("/api/info").then(j => { $("moteur").textContent = j.moteur; $("moteur").classList.add("ok"); })
+  .catch(() => { $("moteur").textContent = "Moteur injoignable"; $("moteur").classList.add("ko"); });
+chargerEtudiants();
+</script>
+</body>
+</html>
