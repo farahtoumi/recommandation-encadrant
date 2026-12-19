@@ -1,0 +1,51 @@
+# =====================================================================
+#  Contraintes SHACL (W3C) du projet « Recommandation d'encadrant »
+#  OWL raisonne en monde ouvert (il déduit) ; SHACL VALIDE les données
+#  en monde fermé : une valeur absente ou en trop est une violation.
+#  Validation : dans Fuseki (service « shacl ») ou avec tout validateur SHACL.
+# =====================================================================
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix u:    <http://www.semanticweb.org/projet/recommandation-encadrant#> .
+@prefix c:    <http://www.semanticweb.org/projet/recommandation-encadrant/contraintes#> .
+
+# --- Un sujet est proposé par exactement 1 enseignant
+c:FormeSujet a sh:NodeShape ;
+    sh:targetClass u:SujetDeMemoire ;
+    sh:property [
+        sh:path [ sh:inversePath u:propose ] ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Un sujet doit être proposé par exactement un enseignant" ] ;
+    sh:property [
+        sh:path u:estAttribue ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "Un sujet doit dire s'il est attribué (vrai ou faux)" ] .
+
+# --- Un enseignant déclare sa disponibilité, et ne dépasse pas son quota
+c:FormeEnseignant a sh:NodeShape ;
+    sh:targetClass u:Enseignant , u:Professeur , u:MaitreDeConferences , u:MaitreAssistant , u:Assistant ;
+    sh:property [
+        sh:path u:aPlacesDisponibles ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "La disponibilité doit être renseignée" ] ;
+    sh:property [
+        sh:path u:nombreEncadrementsEnCours ;
+        sh:minCount 1 ;
+        sh:lessThanOrEquals u:nombreMaxEncadrements ;
+        sh:message "Le nombre d'encadrements en cours dépasse le quota" ] .
+
+# --- Un étudiant : moyenne entre 0 et 20, au moins un intérêt, au plus 2 encadrants
+c:FormeEtudiant a sh:NodeShape ;
+    sh:targetClass u:Etudiant ;
+    sh:property [
+        sh:path u:moyenneGenerale ;
+        sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 20 ;
+        sh:message "La moyenne doit être comprise entre 0 et 20" ] ;
+    sh:property [
+        sh:path <http://xmlns.com/foaf/0.1/topic_interest> ;
+        sh:minCount 1 ;
+        sh:message "Un étudiant doit avoir au moins un domaine d'intérêt" ] ;
+    sh:property [
+        sh:path [ sh:inversePath u:encadre ] ;
+        sh:maxCount 2 ;
+        sh:message "Un étudiant a au plus 2 encadrants" ] .
