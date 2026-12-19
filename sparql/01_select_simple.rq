@@ -1,0 +1,12 @@
+# 1. SELECT simple : les enseignants et leur grade
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?enseignant ?grade
+WHERE {
+  ?p a ?g ; rdfs:label ?enseignant .
+  ?g rdfs:subClassOf u:Enseignant ; rdfs:label ?grade .
+  FILTER (?g IN (u:Professeur, u:MaitreDeConferences, u:MaitreAssistant, u:Assistant))
+}
+ORDER BY ?enseignant

@@ -1,0 +1,6 @@
+# 11. ASK (à exécuter dans Fuseki) : Amira a-t-elle un encadrant recommandé ?
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+ASK { u:Etu_Amira u:encadrantRecommande ?p }

@@ -1,0 +1,19 @@
+# 14. Disponibilité calculée : liens « encadre » réellement présents, quota et places restantes, comparés aux valeurs déclarées
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?enseignant ?quota ?enCoursDeclare ?liensReels ?placesRestantes ?disponibleDeclare ?verification
+WHERE {
+  { SELECT ?p (COUNT(?e) AS ?liensReels)
+    WHERE { ?p a u:Enseignant . OPTIONAL { ?p u:encadre ?e } }
+    GROUP BY ?p }
+  ?p rdfs:label ?enseignant ;
+     u:nombreMaxEncadrements ?quota ;
+     u:nombreEncadrementsEnCours ?enCoursDeclare ;
+     u:aPlacesDisponibles ?disponibleDeclare .
+  BIND (?quota - ?liensReels AS ?placesRestantes)
+  BIND (IF(?liensReels = ?enCoursDeclare && (?placesRestantes > 0) = ?disponibleDeclare,
+           "cohérent", "INCOHÉRENT") AS ?verification)
+}
+ORDER BY DESC(?placesRestantes)

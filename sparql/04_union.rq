@@ -1,0 +1,12 @@
+# 4. UNION : qui est lié au domaine Ontologies (intérêt d'un étudiant OU expertise d'un enseignant)
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?personne ?lien
+WHERE {
+  { ?x foaf:topic_interest u:Dom_Ontologies . BIND("intérêt (étudiant)" AS ?lien) }
+  UNION
+  { ?x u:aExpertiseEn u:Dom_Ontologies . BIND("expertise (enseignant)" AS ?lien) }
+  ?x rdfs:label ?personne .
+}

@@ -1,0 +1,10 @@
+# 12. CONSTRUCT (à exécuter dans Fuseki) : un graphe FOAF des recommandations
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+CONSTRUCT { ?e foaf:knows ?p . ?p foaf:name ?nom . }
+WHERE {
+  ?e u:encadrantRecommande ?p .
+  ?p rdfs:label ?nom .
+}

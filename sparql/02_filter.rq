@@ -1,0 +1,11 @@
+# 2. FILTER : les étudiants dont la moyenne est au moins 14
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?etudiant ?moyenne
+WHERE {
+  ?e a u:Etudiant ; rdfs:label ?etudiant ; u:moyenneGenerale ?moyenne .
+  FILTER (?moyenne >= 14)
+}
+ORDER BY DESC(?moyenne)

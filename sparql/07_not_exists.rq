@@ -1,0 +1,10 @@
+# 7. FILTER NOT EXISTS : les enseignants qui n'ont proposé aucun sujet
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?enseignant
+WHERE {
+  ?p a u:Enseignant ; rdfs:label ?enseignant .
+  FILTER NOT EXISTS { ?p u:propose ?s }
+}

@@ -1,0 +1,11 @@
+# 5. ORDER BY + LIMIT : les 3 publications les plus récentes
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?publication ?annee
+WHERE {
+  ?d a u:Publication ; u:titre ?publication ; u:anneePublication ?annee .
+}
+ORDER BY DESC(?annee)
+LIMIT 3

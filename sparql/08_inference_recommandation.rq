@@ -1,0 +1,11 @@
+# 8. Inférence (règles R2, R5, R6) : l'encadrant recommandé de chaque étudiant
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?etudiant ?encadrant
+WHERE {
+  ?e u:encadrantRecommande ?p .
+  ?e rdfs:label ?etudiant . ?p rdfs:label ?encadrant .
+}
+ORDER BY ?etudiant

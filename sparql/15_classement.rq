@@ -1,0 +1,22 @@
+# 15. Classement des encadrants recommandés : une preuve (publication récente ou sujet libre) vaut 2 si directe, 1 si indirecte ; à égalité, le plus de places restantes
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?etudiant ?encadrant
+       ((2 * COUNT(DISTINCT ?directe)) + COUNT(DISTINCT ?indirecte) AS ?score) ?places
+WHERE {
+  ?e u:encadrantRecommande ?p ; foaf:topic_interest ?i ; rdfs:label ?etudiant .
+  ?p rdfs:label ?encadrant ; u:nombreMaxEncadrements ?max ; u:nombreEncadrementsEnCours ?n .
+  BIND(?max - ?n AS ?places)
+      { ?p foaf:made ?preuve . ?preuve a u:PublicationRecente ; u:aPourDomaine ?d . }
+      UNION
+      { ?p u:propose ?preuve . ?preuve a u:SujetLibre ; u:porteSur ?d .
+        FILTER NOT EXISTS { ?preuve u:porteSur ?d2 . ?d2 u:estSousDomaineDe ?d } }
+      ?d u:estSousDomaineDe* ?i .
+      # une preuve est « directe » si son domaine est un intérêt de l'étudiant
+      BIND(IF(?d = ?i, ?preuve, ?rien) AS ?directe)
+      BIND(IF(?d != ?i, ?preuve, ?rien) AS ?indirecte)
+}
+GROUP BY ?etudiant ?encadrant ?places
+ORDER BY ?etudiant DESC(?score) DESC(?places)

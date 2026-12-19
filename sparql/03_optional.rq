@@ -1,0 +1,11 @@
+# 3. OPTIONAL : les enseignants et leur laboratoire, même s'ils n'en ont pas
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?enseignant ?laboratoire
+WHERE {
+  ?p a u:Enseignant ; rdfs:label ?enseignant .
+  OPTIONAL { ?p u:appartientAuLaboratoire ?l . ?l rdfs:label ?laboratoire }
+}
+ORDER BY ?enseignant

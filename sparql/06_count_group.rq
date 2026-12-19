@@ -1,0 +1,11 @@
+# 6. COUNT + GROUP BY : le nombre de sujets proposés par chaque enseignant
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?enseignant (COUNT(?s) AS ?nbSujets)
+WHERE {
+  ?p u:propose ?s ; rdfs:label ?enseignant .
+}
+GROUP BY ?enseignant
+ORDER BY DESC(?nbSujets)
