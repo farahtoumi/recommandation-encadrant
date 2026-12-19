@@ -1,0 +1,54 @@
+# =====================================================================
+#  Configuration Apache Jena Fuseki (version 6.x, Java 21 ou plus)
+#  Service « reco » : l'ontologie + le moteur de règles Jena.
+#  Lancement (depuis le dossier de Fuseki) :
+#     Windows : fuseki-server.bat --config=CHEMIN\fuseki\config-reco.ttl
+#     Linux   : ./fuseki-server --config=CHEMIN/fuseki/config-reco.ttl
+#  Interface : http://localhost:3030   Endpoint : http://localhost:3030/reco/sparql
+#  Les chemins <RecommandationEncadrant.owl> et <regles.rules> sont relatifs
+#  à CE fichier : garder les trois fichiers dans le même dossier.
+# =====================================================================
+
+PREFIX :        <#>
+PREFIX fuseki:  <http://jena.apache.org/fuseki#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ja:      <http://jena.hpl.hp.com/2005/11/Assembler#>
+
+[] rdf:type fuseki:Server ;
+   fuseki:services ( :service ) .
+
+# --- Le service SPARQL
+#     query/sparql : interrogation du modèle inféré
+#     update       : SPARQL UPDATE, utilisé par l'onglet « Ajouter » du service web.
+#                    Les ajouts passent par le modèle inféré : les règles s'appliquent
+#                    aussitôt. Ils restent EN MÉMOIRE : au redémarrage, Fuseki recharge
+#                    RecommandationEncadrant.owl (pour un ajout définitif : Protégé).
+:service rdf:type fuseki:Service ;
+    rdfs:label "Recommandation d'encadrant de mémoire" ;
+    fuseki:name "reco" ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "query" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:gsp-r ; fuseki:name "get" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:update ; fuseki:name "update" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:update ] ;
+    # Validation SHACL : POST du fichier contraintes.shacl.ttl sur /reco/shacl?graph=default
+    fuseki:endpoint [ fuseki:operation fuseki:shacl ; fuseki:name "shacl" ] ;
+    fuseki:dataset :dataset .
+
+# --- Le jeu de données : son graphe par défaut est le modèle INFÉRÉ
+:dataset rdf:type ja:RDFDataset ;
+    ja:defaultGraph :modeleInfere .
+
+# --- Moteur d'inférence : GenericRuleReasoner + nos règles
+:modeleInfere rdf:type ja:InfModel ;
+    ja:baseModel :modeleBase ;
+    ja:reasoner [
+        ja:reasonerURL <http://jena.hpl.hp.com/2003/GenericRuleReasoner> ;
+        ja:rulesFrom <regles.rules>
+    ] .
+
+# --- Les faits de base : l'ontologie construite dans Protégé
+:modeleBase rdf:type ja:MemoryModel ;
+    ja:content [ ja:externalContent <RecommandationEncadrant.owl> ] .
