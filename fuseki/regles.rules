@@ -1,0 +1,150 @@
+# =====================================================================
+#  Règles Jena du projet « Recommandation d'encadrant de mémoire »
+#  Moteur : GenericRuleReasoner de Jena (utilisé par Fuseki et par le
+#  service web). Jena n'exécute pas le SWRL : les 9 règles SWRL de
+#  l'ontologie et les axiomes OWL utiles sont traduits ici.
+# =====================================================================
+
+@prefix u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#>.
+
+# ---------------------------------------------------------------------
+# 0. Sémantique RDFS utile (en chaînage avant, pour que les règles
+#    suivantes voient qu'un Professeur est aussi un Enseignant)
+# ---------------------------------------------------------------------
+[rdfs_sousClasse:    (?x rdf:type ?a) (?a rdfs:subClassOf ?b) notBNode(?b)
+                     -> (?x rdf:type ?b)]
+[rdfs_sousPropriete: (?x ?p ?y) (?p rdfs:subPropertyOf ?q) -> (?x ?q ?y)]
+
+# ---------------------------------------------------------------------
+# A. Axiomes OWL des propriétés
+# ---------------------------------------------------------------------
+[inverse_propose:   (?a u:propose ?b)        -> (?b u:estProposePar ?a)]
+[inverse_propose2:  (?b u:estProposePar ?a)  -> (?a u:propose ?b)]
+[inverse_encadre:   (?a u:encadre ?b)        -> (?b u:estEncadrePar ?a)]
+[inverse_encadre2:  (?b u:estEncadrePar ?a)  -> (?a u:encadre ?b)]
+[inverse_travaille: (?e u:travailleSur ?s)   -> (?s u:estAttribueA ?e)]
+[inverse_travaille2:(?s u:estAttribueA ?e)   -> (?e u:travailleSur ?s)]
+[inverse_membre:    (?p u:estMembreDe ?q)    -> (?q foaf:member ?p)]
+[inverse_membre2:   (?q foaf:member ?p)      -> (?p u:estMembreDe ?q)]
+[inverse_made:      (?p foaf:made ?d)        -> (?d foaf:maker ?p)]
+[inverse_made2:     (?d foaf:maker ?p)       -> (?p foaf:made ?d)]
+
+[symetrique_collabore: (?a u:collaboreAvec ?b) -> (?b u:collaboreAvec ?a)]
+
+[transitif_sousDomaine: (?a u:estSousDomaineDe ?b) (?b u:estSousDomaineDe ?c)
+                        -> (?a u:estSousDomaineDe ?c)]
+
+# Chaîne de propriétés : estMembreDe o faitPartieDe -> appartientAuLaboratoire
+[chaine_laboratoire: (?p u:estMembreDe ?q) (?q u:faitPartieDe ?l)
+                     -> (?p u:appartientAuLaboratoire ?l)]
+
+# ---------------------------------------------------------------------
+# B. Classes définies (owl:equivalentClass)
+# ---------------------------------------------------------------------
+[def_chercheur:  (?p rdf:type u:Enseignant) (?p u:estMembreDe ?q) (?q rdf:type u:EquipeDeRecherche)
+                 -> (?p rdf:type u:EnseignantChercheur)]
+[def_habilite1:  (?p rdf:type u:Professeur)          -> (?p rdf:type u:EnseignantHabilite)]
+[def_habilite2:  (?p rdf:type u:MaitreDeConferences) -> (?p rdf:type u:EnseignantHabilite)]
+# Disponibilité DÉDUITE du quota (et non de la valeur saisie aPlacesDisponibles,
+# qui devient une valeur déclarée, vérifiée par ctrl_quota et par SHACL)
+[def_disponible: (?p rdf:type u:Enseignant) (?p u:nombreMaxEncadrements ?max)
+                 (?p u:nombreEncadrementsEnCours ?n) lessThan(?n, ?max)
+                 -> (?p rdf:type u:EncadrantDisponible)]
+[def_encadrant:  (?p rdf:type u:Enseignant) (?p u:encadre ?e) -> (?p rdf:type u:Encadrant)]
+[def_encadre:    (?e rdf:type u:Etudiant) (?e u:estEncadrePar ?p) -> (?e rdf:type u:EtudiantEncadre)]
+[def_excellent:  (?e rdf:type u:Etudiant) (?e u:moyenneGenerale ?m) ge(?m, 14)
+                 -> (?e rdf:type u:EtudiantExcellent)]
+[def_recente:    (?d rdf:type u:Publication) (?d u:anneePublication ?a) ge(?a, 2022)
+                 -> (?d rdf:type u:PublicationRecente)]
+[def_libre:      (?s rdf:type u:SujetDeMemoire) (?s u:estAttribue 'false'^^xsd:boolean)
+                 -> (?s rdf:type u:SujetLibre)]
+[def_attribue:   (?s rdf:type u:SujetDeMemoire) (?s u:estAttribueA ?e) -> (?s rdf:type u:SujetAttribue)]
+[def_avance:     (?s rdf:type u:SujetDeMemoire) (?s u:aPourNiveau u:Niveau_Avance)
+                 -> (?s rdf:type u:SujetAvance)]
+
+# ---------------------------------------------------------------------
+# C. Règles de recommandation (traduction des règles SWRL R1 à R7)
+# ---------------------------------------------------------------------
+[R1_expertise:   (?p rdf:type u:Enseignant) (?p foaf:made ?pub) (?pub rdf:type u:PublicationRecente)
+                 (?pub u:aPourDomaine ?d)
+                 -> (?p u:aExpertiseEn ?d)]
+# R1b = la chaîne OWL 2 aExpertiseEn o estSousDomaineDe => aExpertiseEn (et la règle SWRL R1b)
+[R1b_hierarchie: (?p u:aExpertiseEn ?d) (?d u:estSousDomaineDe ?g) -> (?p u:aExpertiseEn ?g)]
+[R2_potentiel:   (?e rdf:type u:Etudiant) (?e foaf:topic_interest ?d)
+                 (?p rdf:type u:EnseignantChercheur) (?p u:aExpertiseEn ?d)
+                 -> (?e u:encadrantPotentiel ?p)]
+[R3_sujet:       (?e rdf:type u:Etudiant) (?e foaf:topic_interest ?d)
+                 (?s rdf:type u:SujetLibre) (?s u:porteSur ?d)
+                 -> (?e u:sujetRecommande ?s)]
+# R3b = la chaîne OWL 2 porteSur o estSousDomaineDe => porteSur (et la règle SWRL R3b)
+[R3b_hierarchie: (?s u:porteSur ?d) (?d u:estSousDomaineDe ?g) -> (?s u:porteSur ?g)]
+[R4_prioritaire: (?e u:sujetRecommande ?s) (?s u:requiertCompetence ?c) (?e u:maitriseCompetence ?c)
+                 -> (?e u:sujetPrioritaire ?s)]
+[R5_proposant:   (?e u:sujetRecommande ?s) (?s u:estProposePar ?p) -> (?e u:encadrantPotentiel ?p)]
+[R6_recommande:  (?e u:encadrantPotentiel ?p) (?p rdf:type u:EncadrantDisponible)
+                 -> (?e u:encadrantRecommande ?p)]
+[R7_laboratoire: (?e rdf:type u:Etudiant) (?e u:estEncadrePar ?p) (?p u:appartientAuLaboratoire ?l)
+                 -> (?e u:estRattacheAuLaboratoire ?l)]
+
+# ---------------------------------------------------------------------
+# D. Monde fermé : ce que OWL ne peut pas déduire
+#    noValue(...) est vrai si AUCUN triplet ne correspond (négation par
+#    l'échec). Règles en chaînage arrière (<-) : évaluées au moment de la
+#    requête, quand toutes les recommandations sont déjà calculées.
+# ---------------------------------------------------------------------
+[sans_recommandation: (?e rdf:type u:EtudiantSansRecommandation)
+                      <- (?e rdf:type u:Etudiant) noValue(?e u:encadrantRecommande) noValue(?e u:estEncadrePar)]
+[avec_recommandation: (?e rdf:type u:EtudiantAvecRecommandation)
+                      <- (?e u:encadrantRecommande ?p)]
+[non_chercheur:       (?p rdf:type u:EnseignantNonChercheur)
+                      <- (?p rdf:type u:Enseignant) noValue(?p u:estMembreDe)]
+
+# ---------------------------------------------------------------------
+# E. Contrôles de cohérence : un individu de type u:Incoherence signale
+#    une donnée qui viole un axiome de l'ontologie.
+# ---------------------------------------------------------------------
+[ctrl_sujet:   (?s rdf:type u:SujetLibre) (?s rdf:type u:SujetAttribue)
+               -> (?s rdf:type u:Incoherence)
+                  (?s rdfs:comment "Sujet à la fois libre et attribué (classes disjointes)")]
+[ctrl_moyenne: (?e u:moyenneGenerale ?m) greaterThan(?m, 20)
+               -> (?e rdf:type u:Incoherence)
+                  (?e rdfs:comment "Moyenne hors de l'intervalle [0, 20]")]
+[ctrl_moyenne2:(?e u:moyenneGenerale ?m) lessThan(?m, 0)
+               -> (?e rdf:type u:Incoherence)
+                  (?e rdfs:comment "Moyenne hors de l'intervalle [0, 20]")]
+[ctrl_proposant: (?s u:estProposePar ?a) (?s u:estProposePar ?b) notEqual(?a, ?b)
+               -> (?s rdf:type u:Incoherence)
+                  (?s rdfs:comment "Sujet proposé par deux enseignants (propose est inverse fonctionnelle)")]
+[ctrl_encadre: (?a u:encadre ?a)
+               -> (?a rdf:type u:Incoherence)
+                  (?a rdfs:comment "Un enseignant ne peut pas s'encadrer lui-même (encadre est irréflexive)")]
+
+# ---------------------------------------------------------------------
+# F. Contrôles en monde fermé des contraintes OWL
+#    OWL raisonne en monde ouvert : « exactly 1 » ne signale pas un sujet
+#    sans proposant (OWL suppose qu'il existe, sans le connaître), et une
+#    disponibilité absente ne veut pas dire « indisponible ». Ces règles
+#    signalent les données manquantes ou en trop.
+# ---------------------------------------------------------------------
+[ctrl_disponibilite: (?p rdf:type u:Enseignant) noValue(?p u:aPlacesDisponibles)
+                     -> (?p rdf:type u:Incoherence)
+                        (?p rdfs:comment "Disponibilité non renseignée (aPlacesDisponibles absent)")]
+[ctrl_sans_proposant: (?s rdf:type u:SujetDeMemoire) noValue(?x u:propose ?s) noValue(?s u:estProposePar ?y)
+                     -> (?s rdf:type u:Incoherence)
+                        (?s rdfs:comment "Sujet sans enseignant proposant (contrainte : exactly 1)")]
+[ctrl_trop_encadrants: (?e u:estEncadrePar ?a) (?e u:estEncadrePar ?b) (?e u:estEncadrePar ?c)
+                     notEqual(?a, ?b) notEqual(?a, ?c) notEqual(?b, ?c)
+                     -> (?e rdf:type u:Incoherence)
+                        (?e rdfs:comment "Plus de 2 encadrants (contrainte : max 2)")]
+# Disponibilité : la valeur déclarée doit correspondre au quota
+[ctrl_quota_depasse: (?p u:aPlacesDisponibles 'true'^^xsd:boolean)
+                     (?p u:nombreMaxEncadrements ?max) (?p u:nombreEncadrementsEnCours ?n) ge(?n, ?max)
+                     -> (?p rdf:type u:Incoherence)
+                        (?p rdfs:comment "Déclaré disponible alors que le quota d'encadrements est atteint")]
+[ctrl_quota_libre:   (?p u:aPlacesDisponibles 'false'^^xsd:boolean)
+                     (?p u:nombreMaxEncadrements ?max) (?p u:nombreEncadrementsEnCours ?n) lessThan(?n, ?max)
+                     -> (?p rdf:type u:Incoherence)
+                        (?p rdfs:comment "Déclaré complet alors qu'il reste des places")]
