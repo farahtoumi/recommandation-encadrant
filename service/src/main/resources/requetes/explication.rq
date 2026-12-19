@@ -1,0 +1,22 @@
+# Explication : pour chaque encadrant recommandé, les preuves (publication récente ou sujet libre)
+# et le chemin de domaines qui relie la preuve à un intérêt de l'étudiant.
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?p ?interet ?type ?preuve ?annee ?domaine ?compatibilite WHERE {
+  u:%ETUDIANT% u:encadrantRecommande ?p ; foaf:topic_interest ?i .
+  ?i rdfs:label ?interet .
+  {
+    ?p foaf:made ?x . ?x a u:PublicationRecente ; u:aPourDomaine ?d ; u:titre ?preuve .
+    OPTIONAL { ?x u:anneePublication ?annee }
+    BIND("Publication" AS ?type)
+  } UNION {
+    ?p u:propose ?x . ?x a u:SujetLibre ; u:porteSur ?d ; u:titre ?preuve .
+    FILTER NOT EXISTS { ?x u:porteSur ?d2 . ?d2 u:estSousDomaineDe ?d }
+    BIND("Sujet libre" AS ?type)
+  }
+  ?d u:estSousDomaineDe* ?i .
+  ?d rdfs:label ?domaine .
+  BIND(IF(?d = ?i, "directe", "indirecte") AS ?compatibilite)
+}
+ORDER BY ?p ?compatibilite ?preuve

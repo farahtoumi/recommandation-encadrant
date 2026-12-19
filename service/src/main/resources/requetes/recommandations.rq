@@ -1,0 +1,30 @@
+# Recommandations calculées par le moteur d'inférence pour un étudiant.
+# Le score de chaque encadrant recommandé est calculé par classement.rq (même calcul que sparql/15).
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?relation ?cible ?libelle ?detail ?places WHERE {
+  VALUES ?etudiant { u:%ETUDIANT% }
+  {
+    ?etudiant u:encadrantRecommande ?cible .
+    BIND("1 Encadrant recommandé" AS ?relation)
+    OPTIONAL { ?cible u:nombreMaxEncadrements ?max ; u:nombreEncadrementsEnCours ?n .
+               BIND(?max - ?n AS ?places) }
+  } UNION {
+    ?etudiant u:encadrantPotentiel ?cible .
+    FILTER NOT EXISTS { ?etudiant u:encadrantRecommande ?cible }
+    BIND("2 Encadrant potentiel, sans place" AS ?relation)
+  } UNION {
+    ?etudiant u:sujetPrioritaire ?cible .
+    BIND("3 Sujet prioritaire" AS ?relation)
+  } UNION {
+    ?etudiant u:sujetRecommande ?cible .
+    FILTER NOT EXISTS { ?etudiant u:sujetPrioritaire ?cible }
+    BIND("4 Sujet recommandé" AS ?relation)
+  } UNION {
+    ?etudiant u:estRattacheAuLaboratoire ?cible .
+    BIND("5 Laboratoire de rattachement" AS ?relation)
+  }
+  ?cible rdfs:label ?libelle .
+  OPTIONAL { ?cible u:estProposePar ?p . ?p rdfs:label ?detail }
+} ORDER BY ?relation DESC(?places) ?libelle

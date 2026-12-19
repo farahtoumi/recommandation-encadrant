@@ -1,0 +1,17 @@
+# Tableau des enseignants : grade, laboratoire, disponibilité, expertise inférée
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?enseignant ?nom ?grade ?laboratoire ?disponible
+       (GROUP_CONCAT(DISTINCT ?domaine; separator=", ") AS ?expertise)
+       (COUNT(DISTINCT ?etudiant) AS ?nbRecommandations)
+WHERE {
+  ?enseignant a u:Enseignant ; rdfs:label ?nom .
+  OPTIONAL { ?enseignant a ?g . ?g rdfs:label ?grade .
+             FILTER (?g IN (u:Professeur, u:MaitreDeConferences, u:MaitreAssistant, u:Assistant)) }
+  OPTIONAL { ?enseignant u:appartientAuLaboratoire ?l . ?l rdfs:label ?laboratoire }
+  OPTIONAL { ?enseignant u:aPlacesDisponibles ?disponible }
+  OPTIONAL { ?enseignant u:aExpertiseEn ?d . ?d rdfs:label ?domaine }
+  OPTIONAL { ?etudiant u:encadrantRecommande ?enseignant }
+}
+GROUP BY ?enseignant ?nom ?grade ?laboratoire ?disponible
+ORDER BY ?nom

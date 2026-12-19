@@ -1,0 +1,3 @@
+# Vérifie qu'un individu existe et appartient à une classe (enseignant, domaine) avant un ajout
+PREFIX u: <http://www.semanticweb.org/projet/recommandation-encadrant#>
+SELECT ?x WHERE { u:%ID% a u:%CLASSE% . BIND(1 AS ?x) } LIMIT 1

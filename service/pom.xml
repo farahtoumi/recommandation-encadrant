@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>tn.projet</groupId>
+  <artifactId>reco-encadrant</artifactId>
+  <version>1.0</version>
+  <name>Service web de recommandation d'encadrant (Jena)</name>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jena.version>5.2.0</jena.version>
+  </properties>
+
+  <dependencies>
+    <!-- Apache Jena : RDF, SPARQL (ARQ), moteur de règles, connexion à Fuseki -->
+    <dependency>
+      <groupId>org.apache.jena</groupId>
+      <artifactId>apache-jena-libs</artifactId>
+      <version>${jena.version}</version>
+      <type>pom</type>
+    </dependency>
+    <!-- Journalisation simple (évite les avertissements SLF4J) -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>2.0.13</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Lancement : "mvn compile exec:java" (mode Fuseki, par défaut)
+           ou avec l'option local (sans Fuseki), voir le README. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration>
+          <mainClass>tn.projet.reco.ServeurWeb</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,14 @@
+# Contrôles : incohérences détectées et étudiants sans recommandation
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?type ?individu ?libelle ?raison WHERE {
+  {
+    ?individu a u:Incoherence ; rdfs:comment ?raison .
+    BIND("Incohérence" AS ?type)
+  } UNION {
+    ?individu a u:EtudiantSansRecommandation .
+    BIND("Sans recommandation" AS ?type)
+    BIND("Aucun encadrant disponible n'est expert de ses domaines" AS ?raison)
+  }
+  OPTIONAL { ?individu rdfs:label ?libelle }
+} ORDER BY ?type

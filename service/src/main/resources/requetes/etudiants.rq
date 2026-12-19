@@ -1,0 +1,8 @@
+# Liste des étudiants (pour le menu déroulant)
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?etudiant ?nom ?moyenne WHERE {
+  ?etudiant a u:Etudiant ; rdfs:label ?nom .
+  OPTIONAL { ?etudiant u:moyenneGenerale ?moyenne }
+} ORDER BY ?nom

@@ -1,0 +1,8 @@
+# Liste des domaines de recherche (pour les formulaires de l'onglet Ajouter)
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?domaine ?nom ?parent WHERE {
+  ?domaine a u:DomaineRecherche ; rdfs:label ?nom .
+  OPTIONAL { ?domaine u:estSousDomaineDe ?p . ?p rdfs:label ?parent .
+             FILTER NOT EXISTS { ?domaine u:estSousDomaineDe ?q . ?q u:estSousDomaineDe ?p } }
+} ORDER BY ?nom

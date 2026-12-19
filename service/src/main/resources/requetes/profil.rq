@@ -1,0 +1,19 @@
+# Profil d'un étudiant : intérêts, compétences et classes inférées
+PREFIX u:    <http://www.semanticweb.org/projet/recommandation-encadrant#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?rubrique ?valeur WHERE {
+  VALUES ?etudiant { u:%ETUDIANT% }
+  {
+    ?etudiant foaf:topic_interest ?x . ?x rdfs:label ?valeur .
+    BIND("Intérêt" AS ?rubrique)
+  } UNION {
+    ?etudiant u:maitriseCompetence ?x . ?x rdfs:label ?valeur .
+    BIND("Compétence" AS ?rubrique)
+  } UNION {
+    ?etudiant a ?x . ?x rdfs:label ?valeur .
+    FILTER (?x IN (u:EtudiantExcellent, u:EtudiantEncadre, u:EtudiantAvecRecommandation,
+                   u:EtudiantSansRecommandation))
+    BIND("Classe inférée" AS ?rubrique)
+  }
+} ORDER BY ?rubrique ?valeur
